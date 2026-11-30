@@ -1,0 +1,7 @@
+Installed in: /c/Users/runneradmin/AppData/Local/Game Repo Go
+total 22596
+drwxr-xr-x 1 runneradmin 197121        0 Nov 30 03:59 .
+drwxr-xr-x 1 runneradmin 197121        0 Nov 30 03:59 ..
+-rwxr-xr-x 1 runneradmin 197121 23049216 Nov 30 03:54 gamerepo-client.exe
+-rwxr-xr-x 1 runneradmin 197121    80272 Nov 30 03:59 uninstall.exe
+Removed
