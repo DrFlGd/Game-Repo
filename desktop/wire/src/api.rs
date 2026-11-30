@@ -256,11 +256,23 @@ pub struct Pack {
     /// Its file's name and size
     pub file: String,
     pub size: u64,
-    /// Its maps, locations, and guides' and wiki pages (0: none, or not said)
+    /// Its maps, locations, and guides' and wiki pages (0: none, or not said); a video guide's
+    /// pages are in `video_pages`, never in `guide_pages`
     pub maps: u64,
     pub locations: u64,
     pub guide_pages: u64,
     pub wiki_pages: u64,
+    /// The pages of its video guide (format 12, `guides[].type` `video`), each a video (0:
+    /// none, or not said)
+    #[serde(default)]
+    pub video_pages: u64,
+    /// A map in it has a 3D model in the file (format 11, a map's `scene: true`): its "3D" mark
+    #[serde(default)]
+    pub has_3d: bool,
+    /// It has videos (format 12): a video guide, or videos listed in it (`contents.videos`):
+    /// its "Video" mark. Never a reason to fetch a video, its poster or its page
+    #[serde(default)]
+    pub has_video: bool,
     /// overview | standard | full
     #[serde(skip_serializing_if = "String::is_empty")]
     pub detail: String,

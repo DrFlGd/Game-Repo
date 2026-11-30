@@ -978,16 +978,25 @@ fn registered() -> bool {
 
 // ------------------------------------------------------------ the page, a game's, and the server's
 
+/// What a pack has, for the page's *Has* filter: map, 3d (a map with a 3D model, format 11),
+/// guide, wiki, video (a video guide, or videos listed in it, format 12). A video guide is
+/// not a guide here: its pages are videos.
 fn kinds_of(d: &Description) -> Vec<&'static str> {
     let mut k = vec![];
     if !d.maps.is_empty() || d.contents.get("maps").is_some_and(|n| *n > 0) {
         k.push("map");
     }
-    if d.guides.iter().any(|g| g.kind.as_deref() != Some("wiki")) || (d.guides.is_empty() && d.contents.get("guides").is_some_and(|n| *n > 0)) {
+    if d.has_3d() {
+        k.push("3d");
+    }
+    if d.guides.iter().any(|g| !g.is_wiki() && !g.is_video()) || (d.guides.is_empty() && d.contents.get("guides").is_some_and(|n| *n > 0)) {
         k.push("guide");
     }
-    if d.guides.iter().any(|g| g.kind.as_deref() == Some("wiki")) {
+    if d.guides.iter().any(|g| g.is_wiki()) {
         k.push("wiki");
+    }
+    if d.has_video() {
+        k.push("video");
     }
     k
 }
@@ -1197,9 +1206,9 @@ mod tests {
         write_pack(&delta, &format7("delta-example-maps", "Delta", "2026-11-17T08:30:00Z"), &[("preview/map-one.jpg", jpeg(3)), ("preview/map-two.jpg", jpeg(4))]);
         write_pack(&no_game.join("Zeta - Example Maps.atlaspack"), &format6("zeta-example-maps", "Zeta", "2026-11-10T08:30:00Z"), &[]);
         write_pack(&no_game.join("Beta - Example Maps.atlaspack.part"), &format6("beta-example-maps", "Beta", "2026-11-10T08:30:00Z"), &[]);
-        let mut eleven = format7("future", "Epsilon", "2026-11-10T08:30:00Z");
-        eleven["version"] = json!(11);
-        write_pack(&no_game.join("Epsilon - Example Maps.atlaspack"), &eleven, &[]);
+        let mut newer = format7("future", "Epsilon", "2026-11-10T08:30:00Z");
+        newer["version"] = json!(13);
+        write_pack(&no_game.join("Epsilon - Example Maps.atlaspack"), &newer, &[]);
         std::fs::write(no_game.join("notes.atlaspack"), b"some notes").unwrap();
         // a packId that can't be one (upper case, a space): damaged, by the crate's check
         write_pack(&no_game.join("Theta - Example Maps.atlaspack"), &format6("Theta Maps", "Theta", "2026-11-10T08:30:00Z"), &[]);
@@ -1216,7 +1225,7 @@ mod tests {
         // the crate's own sentences, as they are, with their kinds
         let sentences = vec![
             ("damaged".to_string(), "This pack file names a game id that cannot be used.".to_string()),
-            ("newer-format".to_string(), "This pack file was made by Atlas Importer 0.22.0 in a newer format (version 11). A newer version of this app is needed to open it.".to_string()),
+            ("newer-format".to_string(), "This pack file was made by Atlas Importer 0.22.0 in a newer format (version 13). A newer version of this app is needed to open it.".to_string()),
             ("not-a-pack-file".to_string(), "This file is not an Atlas pack file.".to_string()),
         ];
         assert_eq!(said(&state), sentences);
@@ -1324,7 +1333,8 @@ mod tests {
     /// with the crate before (format 8 kept as refused, `source.origin` left out) reads every
     /// pack again once. v0.26.0 (D241): so is a pack of format 9 (routes, the map's own
     /// icons), refused by the crate before; v0.29.0 (D245): and one of format 10, a pack of a
-    /// magazine's issues, whose card says Magazines.
+    /// magazine's issues, whose card says Magazines; v0.38.0: and one of format 11 (a 3D map)
+    /// and one of format 12 (a video guide), whose cards have their marks and *Has* kinds.
     #[test]
     fn a_pack_of_guidebooks_is_read_and_packs_are_read_again_with_a_newer_crate() {
         let (dir, lib, ix) = crate::collection::tests::fixture("maps-guidebooks");
@@ -1339,6 +1349,11 @@ mod tests {
         crate::atlaspack::tests::write_pack_with(&base.join(NO_GAME).join("Zeta - Example Maps.atlaspack"), &routes, &[("preview/map-one.jpg", jpeg(3))], &more);
         // v0.29.0: a pack of format 10, a magazine's issues
         crate::atlaspack::tests::magazine_pack(&base.join(NO_GAME).join("Marsh Monthly.atlaspack"), "magazines-marsh-monthly", "Marsh Monthly");
+        // v0.38.0: a pack of format 11, a 3D map, and one of format 12, a video guide
+        let (three, more) = crate::atlaspack::tests::format11("eta-example-maps", "Eta", "2026-11-28T08:30:00Z");
+        write_pack_with(&base.join(NO_GAME).join("Eta - Example Maps.atlaspack"), &three, &[], &more);
+        let (video, more) = crate::atlaspack::tests::format12("eta-clips", "Eta", "2026-11-29T08:30:00Z");
+        write_pack_with(&base.join(NO_GAME).join("Eta - Clips.atlaspack"), &video, &[], &more);
         let state = sync(&ix, &lib).unwrap();
         assert!(state.unreadable.is_empty(), "{:?}", state.unreadable.iter().map(|f| f.error.clone()).collect::<Vec<_>>());
         let card_of = |id: &str| overview(&ix, &lib).unwrap()["packs"].as_array().unwrap().iter().find(|p| p["id"] == id).cloned().unwrap();
@@ -1354,8 +1369,12 @@ mod tests {
         conn.execute("UPDATE atlas_packs SET description = ?1 WHERE pack_id = 'delta-example-maps'", [old.to_string()]).unwrap();
         conn.execute("UPDATE atlas_packs SET description = NULL, error = 'This pack file was made by Atlas Importer 0.22.0 in a newer format (version 9). A newer version of this app is needed to open it.', error_kind = 'newer-format' WHERE pack_id = 'zeta-example-maps'", []).unwrap();
         conn.execute("UPDATE atlas_packs SET description = NULL, error = 'This pack file was made by Example Shelf 1.0.0 in a newer format (version 10). A newer version of this app is needed to open it.', error_kind = 'newer-format' WHERE pack_id = 'magazines-marsh-monthly'", []).unwrap();
+        for (id, version) in [("eta-example-maps", 11), ("eta-clips", 12)] {
+            let said = format!("This pack file was made by Atlas Importer 0.22.0 in a newer format (version {version}). A newer version of this app is needed to open it.");
+            conn.execute("UPDATE atlas_packs SET description = NULL, error = ?1, error_kind = 'newer-format' WHERE pack_id = ?2", [said.as_str(), id]).unwrap();
+        }
         // the same crate: kept as the index has them
-        assert_eq!(sync(&ix, &lib).unwrap().unreadable.len(), 3);
+        assert_eq!(sync(&ix, &lib).unwrap().unreadable.len(), 5);
         // another one: read again once, so the guidebooks are read and the origin is there
         ix.set_meta(READER_KEY, "atlas-pack v0.26.0").unwrap();
         let state = sync(&ix, &lib).unwrap();
@@ -1366,6 +1385,11 @@ mod tests {
         assert_eq!(card_of("delta-example-maps")["sort"], "made-in-atlas");
         let z = card_of("zeta-example-maps");
         assert_eq!((z["version"].clone(), z["contents"]["typePictures"].clone(), z["own_things"].clone(), z["personal_use"].clone()), (json!(9), json!(2), json!("With your own lists, locations and routes"), json!(true)), "{z}");
+        let three = card_of("eta-example-maps");
+        assert_eq!((three["version"].clone(), three["has_3d"].clone(), three["has_video"].clone(), three["kinds"].clone()), (json!(11), json!(true), json!(false), json!(["map", "3d", "wiki"])), "{three}");
+        assert_eq!(three["maps"].as_array().unwrap().iter().map(|m| m["scene"].clone()).collect::<Vec<_>>(), [json!(true), json!(false), json!(false)]);
+        let video = card_of("eta-clips");
+        assert_eq!((video["version"].clone(), video["has_3d"].clone(), video["has_video"].clone(), video["kinds"].clone()), (json!(12), json!(false), json!(true), json!(["map", "video"])), "{video}");
         assert_eq!(ix.meta(READER_KEY).unwrap().as_deref(), Some(atlaspack::READER));
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -1383,13 +1407,13 @@ mod tests {
         let all = linked(&ix, &lib).unwrap();
         assert_eq!(all.iter().map(|p| (p.pack_id.as_str(), p.error.is_none())).collect::<Vec<_>>(), [("delta-example-maps", true)], "only the packs linked to a game");
         let file = base.join("Delta/Delta - Example Maps.atlaspack");
-        let mut eleven = format7("delta-example-maps", "Delta", "2026-11-19T08:30:00Z");
-        eleven["version"] = json!(11);
-        write_pack(&file, &eleven, &[]);
+        let mut newer = format7("delta-example-maps", "Delta", "2026-11-19T08:30:00Z");
+        newer["version"] = json!(13);
+        write_pack(&file, &newer, &[]);
         let p = packs_of(&ix, &lib, "gb/Delta (World)").unwrap();
         assert_eq!(p.len(), 1);
         assert_eq!((p[0].pack_id.as_str(), &p[0].path, p[0].size), ("delta-example-maps", &file, std::fs::metadata(&file).unwrap().len()));
-        assert!(p[0].error.as_deref().is_some_and(|e| e.contains("newer format (version 11)")), "{:?}", p[0].error);
+        assert!(p[0].error.as_deref().is_some_and(|e| e.contains("newer format (version 13)")), "{:?}", p[0].error);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

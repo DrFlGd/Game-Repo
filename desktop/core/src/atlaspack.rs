@@ -2,9 +2,10 @@
 //! Atlas Importer wrote, by the *Atlas pack contract for Game Repo*.
 //!
 //! The reading is Atlas's own `atlas-pack` crate (the contract's block A3), a git
-//! dependency pinned to Atlas's release tag v0.29.0 (format 10: packs of magazines, after
-//! format 9's routes and a map's own icons kept for the person's own use); its
-//! `docs/pack-file-format.md` is the reference for the format.
+//! dependency pinned to Atlas's release tag v0.38.0 (format 12: video guides, after format
+//! 11's 3D maps, format 10's packs of magazines and format 9's routes and a map's own icons
+//! kept for the person's own use); its `docs/pack-file-format.md` is the reference for the
+//! format.
 //! [`read_header`] reads the description from the front of the file only, and
 //! [`read_preview`] one small picture the description lists, from the entries right behind
 //! it. A file that's wrong is refused with the crate's [`Refusal`]: its sentence (not a pack
@@ -14,6 +15,10 @@
 //! it, and no address in it is ever fetched. Only the small pictures under `preview/` are
 //! ever read (the cover and the maps'), never a type's picture of a map's own icons (format
 //! 9, `shareable: false`), which the contract says never leaves the person's own devices.
+//! A 3D map's model files (`scene/`) and a pack's videos (`videos.json`, `videos/`) are
+//! never read here: the description says which maps have a model ([`MapInfo::scene`]) and
+//! which pages are a video guide, and that's all Game Repo shows of them. No video, poster
+//! or video's page a pack names is ever fetched.
 //!
 //! What's Game Repo's own here: [`Description`], the crate's `Header` as a card reads it,
 //! every field optional (a format 6 pack has no `game`, `maps`, `guides` or `cover`), so it
@@ -32,10 +37,12 @@ pub use atlas_pack::{Refusal, RefusalKind, EXTENSION, FORMAT, VERSION};
 /// The release of Atlas's crate this build reads packs with (the tag `Cargo.toml` pins):
 /// when it changes, every pack in the index is read again once (`maps::read_folder`), as a
 /// newer crate reads more of a description (v0.25.0: `source.origin`; v0.26.0: `mine.routes`
-/// and `contents.typePictures`; v0.29.0: `magazine` and `issues`) and newer formats (v0.25.0:
-/// format 8, packs of guidebooks; v0.26.0: format 9, routes and a map's own icons; v0.29.0:
-/// format 10, packs of magazines), which the index kept refused.
-pub const READER: &str = "atlas-pack v0.29.0";
+/// and `contents.typePictures`; v0.29.0: `magazine` and `issues`; v0.31.0: a map's `scene`;
+/// v0.38.0: a guide of type `video`) and newer formats (v0.25.0: format 8, packs of
+/// guidebooks; v0.26.0: format 9, routes and a map's own icons; v0.29.0: format 10, packs of
+/// magazines; v0.31.0: format 11, 3D maps; v0.38.0: format 12, video guides), which the index
+/// kept refused.
+pub const READER: &str = "atlas-pack v0.38.0";
 
 /// A pack's description, read from the front of its file by Atlas's crate: refused, with
 /// the crate's [`Refusal`], when it isn't a pack file, needs a newer format than
@@ -112,16 +119,33 @@ pub struct MapInfo {
     /// Its small picture's name in the pack (`preview/<name>.jpg`); none for a map with no
     /// image, and none in a file below version 7
     pub preview: Option<String>,
+    /// It has a 3D model in the file (`scene: true`, format 11): shown with a "3D" mark. The
+    /// model's files (`scene/…glb`) are never read by Game Repo
+    pub scene: bool,
 }
 
-/// A pack's pages, as a guide or a wiki (`guides[]`: one entry at most, as Atlas writes it).
+/// A pack's pages, as a guide, a wiki or a video guide (`guides[]`: one entry at most, as
+/// Atlas writes it).
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct GuideInfo {
     pub title: Option<String>,
-    /// guide (pages read in order) | wiki; any other is a type a newer Atlas knows ("other"
-    /// as the crate reads it), shown as a guide
+    /// guide (pages read in order) | wiki | video (a video guide, format 12: each of its pages
+    /// shows a video); any other is a type a newer Atlas knows ("other" as the crate reads
+    /// it), shown as a guide
     pub kind: Option<String>,
     pub pages: Option<u64>,
+}
+
+impl GuideInfo {
+    /// A wiki: pages read as a collection.
+    pub fn is_wiki(&self) -> bool {
+        self.kind.as_deref() == Some("wiki")
+    }
+
+    /// A video guide (format 12): each of its pages shows a video.
+    pub fn is_video(&self) -> bool {
+        self.kind.as_deref() == Some("video")
+    }
 }
 
 /// The maker's own things a pack carries under `mine/` (`mine`: a map made in Atlas,
@@ -308,7 +332,16 @@ impl Description {
             maps: list("maps")
                 .iter()
                 .filter(|m| m.is_object())
-                .map(|m| MapInfo { id: text(m, "id"), name: text(m, "name"), width: number(m, "width"), height: number(m, "height"), locations: number(m, "locations"), preview: text(m, "preview") })
+                .map(|m| MapInfo {
+                    id: text(m, "id"),
+                    name: text(m, "name"),
+                    width: number(m, "width"),
+                    height: number(m, "height"),
+                    locations: number(m, "locations"),
+                    preview: text(m, "preview"),
+                    // as the crate reads it: a 3D map only from the version that has them
+                    scene: m.get("scene").and_then(Value::as_bool).unwrap_or(false) && number(v, "version").unwrap_or(1) >= u64::from(atlas_pack::VERSION_WITH_SCENES),
+                })
                 .collect(),
             guides: list("guides")
                 .iter()
@@ -337,6 +370,27 @@ impl Description {
     /// The title to match a game by and name its folder by: `game.title`, else `title`.
     pub fn game_title(&self) -> Option<&str> {
         self.game.title.as_deref().or(self.title.as_deref())
+    }
+
+    /// Whether a map in it has a 3D model in the file (format 11): its "3D" mark.
+    pub fn has_3d(&self) -> bool {
+        self.maps.iter().any(|m| m.scene)
+    }
+
+    /// Whether it has videos (format 12), its "Video" mark: a video guide, or videos listed
+    /// in it (`contents.videos`, absent when none, which a release of Atlas's crate after
+    /// v0.38.0 passes on). Game Repo never reads its `videos.json`, nor fetches a video.
+    pub fn has_video(&self) -> bool {
+        self.guides.iter().any(GuideInfo::is_video) || self.contents.get("videos").is_some_and(|n| *n > 0)
+    }
+
+    /// The pages of its guides, wikis and video guides, each counted apart (0: none, or not
+    /// said): (guide, wiki, video). A guide of a type not known is a guide; a pack that lists
+    /// no entry of pages (before block A3) has `contents.guides` guide pages.
+    pub fn pages(&self) -> (u64, u64, u64) {
+        let sum = |f: &dyn Fn(&GuideInfo) -> bool| self.guides.iter().filter(|g| f(g)).map(|g| g.pages.unwrap_or(0)).sum::<u64>();
+        let guide = if self.guides.is_empty() { self.contents.get("guides").copied().unwrap_or(0) } else { sum(&|g| !g.is_wiki() && !g.is_video()) };
+        (guide, sum(&GuideInfo::is_wiki), sum(&GuideInfo::is_video))
     }
 
     /// The site's name: `source.name`, else `source.importer.title`.
@@ -500,6 +554,8 @@ pub fn card(d: &Description) -> Value {
         o.insert("site".into(), d.site().map(Value::from).unwrap_or(Value::Null));
         o.insert("from".into(), d.from_words().map(Value::from).unwrap_or(Value::Null));
         o.insert("own_things".into(), d.own_things().map(Value::from).unwrap_or(Value::Null));
+        o.insert("has_3d".into(), Value::from(d.has_3d()));
+        o.insert("has_video".into(), Value::from(d.has_video()));
     }
     v
 }
@@ -730,14 +786,14 @@ pub(crate) mod tests {
         wrong["format"] = json!("something-else");
         write_pack(&other, &wrong, &[]);
         assert_eq!(refused(read_header(&other)), not);
-        // version 11 is newer than the crate reads (v0.29.0 reads 10): the sentence names what wrote it, and its
+        // version 13 is newer than the crate reads (v0.38.0 reads 12): the sentence names what wrote it, and its
         // advice names no app (the app reading it is the one to update), shown as it is
-        let mut eleven = format7("x", "X", "2026-01-01T00:00:00Z");
-        eleven["version"] = json!(11);
-        write_pack(&other, &eleven, &[]);
+        let mut newer = format7("x", "X", "2026-01-01T00:00:00Z");
+        newer["version"] = json!(13);
+        write_pack(&other, &newer, &[]);
         assert_eq!(
             refused(read_header(&other)),
-            ("newer-format", "This pack file was made by Atlas Importer 0.22.0 in a newer format (version 11). A newer version of this app is needed to open it.".to_string())
+            ("newer-format", "This pack file was made by Atlas Importer 0.22.0 in a newer format (version 13). A newer version of this app is needed to open it.".to_string())
         );
         // a description that's missing a field every pack has (the contract's answer 2): damaged
         for field in ["format", "version", "packId", "title", "packVersion", "detail", "exportedAt", "exportedBy", "pack", "source", "contents", "images", "files", "bytes"] {
@@ -859,8 +915,8 @@ pub(crate) mod tests {
         for name in ["pictures/type-chest.png", "pictures/type-well.png", "routes.json", "mine/my-routes.json"] {
             assert!(read_preview(&path, name).is_err(), "{name} is never read as a picture");
         }
-        // the crate's own version: 10 (v0.29.0, magazines), which reads format 9 as before
-        assert_eq!(VERSION, 10);
+        // the crate's own version: 12 (v0.38.0, video guides), which reads format 9 as before
+        assert_eq!(VERSION, 12);
         // a description without the new fields has none
         let old = Description::from_value(format7("x", "X", "2026-01-01T00:00:00Z"));
         assert_eq!((old.contents.get("typePictures"), old.mine.map(|m| m.routes)), (None, None));
@@ -1006,7 +1062,7 @@ pub(crate) mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let file = dir.join("Hollow Marsh guidebooks.atlaspack");
         guidebook_pack(&file, "guidebooks-hollow-marsh", "Hollow Marsh");
-        assert!(VERSION >= 8, "the crate reads format 8 (v0.29.0 reads up to 10)");
+        assert!(VERSION >= 8, "the crate reads format 8 (v0.38.0 reads up to 12)");
         let d = read_header(&file).unwrap();
         assert_eq!((d.version, d.pack_id.as_deref(), d.game_title()), (8, Some("guidebooks-hollow-marsh"), Some("Hollow Marsh")));
         assert_eq!((d.sort(), d.made_in(), d.site(), d.from_words().as_deref()), (Some(Sort::Guidebooks), None, None, Some("Guidebooks")));
@@ -1063,6 +1119,102 @@ pub(crate) mod tests {
         let mut raw = d.raw.clone();
         raw["source"].as_object_mut().unwrap().remove("origin");
         assert_eq!(Description::from_value(raw).sort(), Some(Sort::Magazines));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A pack of format 11 (Atlas 0.31.0): its first map has a 3D model (`scene` in
+    /// `maps.json`, its model files under `scene/`, `scene: true` on the map in the
+    /// description), the others none.
+    pub(crate) fn format11(id: &str, game: &str, updated: &str) -> (Value, Vec<(&'static str, Vec<u8>)>) {
+        let mut d = format7(id, game, updated);
+        d["version"] = json!(11);
+        d["maps"][0]["scene"] = json!(true);
+        // a .glb's header (glTF, version 2, its length) and a little more
+        let mut glb = b"glTF".to_vec();
+        glb.extend(2u32.to_le_bytes());
+        glb.extend(28u32.to_le_bytes());
+        glb.extend([0u8; 16]);
+        let maps = json!({ "maps": [
+            { "id": "map:one", "name": "The Marsh", "worldTransform": [1, 0, 0, 1, 0, 0],
+              "scene": { "cells": [{ "id": "c0", "bounds": [0, 0, 100, 100], "lods": [{ "level": 0, "file": "scene/marsh/c0-0.glb" }] }] } },
+            { "id": "map:two", "name": "The Caves" },
+            { "id": "map:three", "name": "The Attic" }
+        ] });
+        let more = vec![("maps.json", serde_json::to_vec(&maps).unwrap()), ("scene/marsh/c0-0.glb", glb)];
+        (d, more)
+    }
+
+    /// A pack of format 12 (Atlas 0.38.0): its pages a video guide of three (`guides[].type`
+    /// `video`), its `videos.json` listing the three, written without "Include videos" (no
+    /// file of any under `videos/`, each `notKept` `leftOut`).
+    pub(crate) fn format12(id: &str, game: &str, updated: &str) -> (Value, Vec<(&'static str, Vec<u8>)>) {
+        let mut d = format7(id, game, updated);
+        d["version"] = json!(12);
+        d["guides"] = json!([{ "title": "The Marsh in Videos", "type": "video", "pages": 3 }]);
+        d["contents"]["guides"] = json!(3);
+        let videos: Vec<Value> = (1..=3)
+            .map(|n| json!({ "id": format!("marsh:video:v{n}"), "title": format!("Part {n}"), "duration": 600, "poster": format!("marsh:picture:v{n}-poster"),
+                "notKept": "leftOut", "source": { "url": format!("https://clips.example/watch/v{n}"), "site": "Clips", "readAt": updated } }))
+            .collect();
+        (d, vec![("videos.json", serde_json::to_vec(&videos).unwrap())])
+    }
+
+    /// v0.31.0 and v0.38.0: a pack with a 3D map (format 11) and one with a video guide
+    /// (format 12) are read, not refused as a newer format; the card marks them, and a video
+    /// guide's pages are counted apart from guide and wiki pages.
+    #[test]
+    fn packs_with_a_3d_map_or_a_video_guide_are_read_and_marked() {
+        let dir = dir("formats-11-12");
+        assert!(VERSION >= 12, "the crate reads format 12");
+        // format 11: a 3D map
+        let three = dir.join("Delta - Example Maps.atlaspack");
+        let (v, more) = format11("delta-example-maps", "Delta", "2026-11-28T08:30:00Z");
+        write_pack_with(&three, &v, &[("preview/map-one.jpg", jpeg(3)), ("preview/map-two.jpg", jpeg(5))], &more);
+        let d = read_header(&three).unwrap();
+        assert_eq!((d.version, d.pack_id.as_deref()), (11, Some("delta-example-maps")));
+        assert_eq!(d.maps.iter().map(|m| m.scene).collect::<Vec<_>>(), [true, false, false]);
+        assert!(d.has_3d() && !d.has_video());
+        assert_eq!(d.pages(), (0, 210, 0), "its wiki as before");
+        let c = card(&d);
+        assert_eq!((c["has_3d"].clone(), c["has_video"].clone(), c["maps"][0]["scene"].clone(), c["maps"][1]["scene"].clone()), (json!(true), json!(false), json!(true), json!(false)));
+        // what the index keeps reads back the same
+        assert_eq!(Description::from_value(d.raw.clone()), d);
+        // never a model file as a picture
+        assert!(read_preview(&three, "scene/marsh/c0-0.glb").is_err());
+        // a map that says `scene` in a file below version 11 has no 3D model, as the crate reads it
+        let mut old = v.clone();
+        old["version"] = json!(10);
+        assert!(!Description::from_value(old).has_3d());
+        // format 12: a video guide, its videos' files left out
+        let video = dir.join("Delta - Clips.atlaspack");
+        let (v, more) = format12("delta-clips", "Delta", "2026-11-29T08:30:00Z");
+        write_pack_with(&video, &v, &[("preview/map-one.jpg", jpeg(3))], &more);
+        let d = read_header(&video).unwrap();
+        assert_eq!((d.version, d.guides[0].kind.as_deref(), d.guides[0].pages), (12, Some("video"), Some(3)));
+        assert!(d.has_video() && !d.has_3d() && d.guides[0].is_video() && !d.guides[0].is_wiki());
+        assert_eq!(d.pages(), (0, 0, 3), "a video guide's pages are neither guide nor wiki pages");
+        let c = card(&d);
+        assert_eq!((c["has_3d"].clone(), c["has_video"].clone(), c["guides"][0]["kind"].clone()), (json!(false), json!(true), json!("video")));
+        assert_eq!(Description::from_value(d.raw.clone()), d);
+        assert!(read_preview(&video, "videos.json").is_err());
+        // videos listed in another pack's pages (`contents.videos`, from a later crate) are videos too
+        let mut listed = d.raw.clone();
+        listed["guides"] = json!([{ "title": "The Marsh Wiki", "type": "wiki", "pages": 40 }]);
+        listed["contents"]["videos"] = json!(2);
+        let l = Description::from_value(listed.clone());
+        assert!(l.has_video() && !l.guides[0].is_video());
+        assert_eq!(l.pages(), (0, 40, 0));
+        listed["contents"]["videos"] = json!(0);
+        assert!(!Description::from_value(listed).has_video(), "none listed");
+        // a description kept in the index before (no `scene`, a guide of type "other" as v0.29.0
+        // read `video`) still reads, as a guide
+        let mut before = d.raw.clone();
+        before["guides"][0]["type"] = json!("other");
+        let b = Description::from_value(before);
+        assert!(!b.has_video() && !b.has_3d());
+        assert_eq!(b.pages(), (3, 0, 0));
+        // a pack from before block A3 has its guide pages in contents
+        assert_eq!(Description::from_value(format6("x", "X", "2026-01-01T00:00:00Z")).pages(), (210, 0, 0));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
