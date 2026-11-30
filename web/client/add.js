@@ -1,7 +1,8 @@
 // Download… (D99, C9, C22, D114): the media kinds the library has for the games selected,
 // each with its size, ticked as last time on this device; the whole against the free space;
 // and "Download 3 games (2.4 GB)", which starts them at once; PC games to the PC games folder
-// (D111). Add to queue puts games in the queue not started, with the kinds last chosen (D114).
+// (D111). Their ticked packs for Atlas are counted against the free space of Atlas's packs
+// folder's drive when that's another drive. Add to queue puts games in the queue not started, with the kinds last chosen (D114).
 // Also a game's media added on its own, to a game already on the device (D102).
 import { html, useState, useEffect } from "../lib/html.js";
 import { useStore } from "../lib/store.js";
@@ -39,7 +40,10 @@ export function AddDialog({ keys }) {
   // their ticked packs of maps and guides for Atlas, with Maps and guides for Atlas on (D222)
   const packs = p?.packs?.count ? p.packs : null;
   const total = p ? p.size + media + (packs?.size || 0) : 0;
-  const short = p && total > p.free;
+  // Atlas's packs folder on another drive (`apart`): the packs against its own free space
+  const apart = !!packs?.apart;
+  const short = p && (apart ? p.size + media > p.free : total > p.free);
+  const packsShort = !!(p && apart && packs.size > packs.free);
   const n = keys.length;
   const flip = (k) => setTicked((t) => { const x = new Set(t); x.has(k) ? x.delete(k) : x.add(k); return x; });
   const add = async () => {
@@ -70,9 +74,10 @@ export function AddDialog({ keys }) {
           : html`<p class="muted">The library has no pictures or manuals for ${n === 1 ? "this game" : "these games"}.</p>`}
       </div>
       <p class="go-add-sum" id="add-sum">
-        ${plural(n, "game")}: ${bytes(p.size)}${media ? ` with ${bytes(media)} of pictures and manuals` : ""}${packs ? `${media ? ", and" : " with"} ${plural(packs.count, "pack")} of maps and guides for Atlas (${bytes(packs.size)})` : ""}. <span class=${short ? "danger-text" : "muted"}>${bytes(p.free)} free on this device.</span>
+        ${plural(n, "game")}: ${bytes(p.size)}${media ? ` with ${bytes(media)} of pictures and manuals` : ""}${packs ? `${media ? ", and" : " with"} ${plural(packs.count, "pack")} of maps and guides for Atlas (${bytes(packs.size)})` : ""}. <span class=${short ? "danger-text" : "muted"}>${bytes(p.free)} free on this device.</span>${apart ? html` <span class=${packsShort ? "danger-text" : "muted"} id="add-packs-free">${bytes(packs.free)} free for the packs, on the drive of Atlas's packs folder.</span>` : null}
       </p>
       ${short ? html`<p class="warn-note" id="add-short">There isn't room for all of that. Leave out some pictures or manuals, add fewer games, or make room on this device first.</p>` : null}
+      ${packsShort ? html`<p class="warn-note" id="add-packs-short">There isn't room for the packs in Atlas's packs folder: they need ${bytes(packs.size)}, and its drive has ${bytes(packs.free)} free. Make room there, or untick some packs on the games' pages first: a game whose packs don't fit doesn't download.</p>` : null}
       ${p.left?.length ? html`<div class="warn-note"><p>Some can't go:</p><ul>${p.left.slice(0, 8).map((l) => html`<li>${l.what}: ${l.why}</li>`)}</ul></div>` : null}
       ${p.notes?.map((t) => html`<p class="muted">${t}</p>`)}
       ${p.unpacking ? html`<p class="muted" id="add-unpacking">${p.unpacking === 1 ? "A PC game is" : `${plural(p.unpacking, "PC game")} are`} being unpacked in the library first, so ${p.unpacking === 1 ? "it waits" : "they wait"} in Downloads until that's done.</p>` : null}

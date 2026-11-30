@@ -122,7 +122,8 @@ export function QueuePage() {
 }
 
 /** Start downloads… (D114): each queued game's size on disc, the whole against the space
- *  free where they go and what's left after; without room, how much more is needed and
+ *  free where they go and what's left after (their packs for Atlas against the drive of
+ *  Atlas's packs folder, when that's another); without room, how much more is needed and
  *  Make room…, and nothing starts until there's room. */
 export function StartDialog() {
   const [r, setR] = useState(null);
@@ -142,7 +143,11 @@ export function StartDialog() {
     }
   };
   const n = r?.games.length || 0;
-  const room = () => { closeDialog(); go.set({ roomFor: r.short + (64 << 20) }); open({ page: "device" }); };
+  // Atlas's packs folder on a drive of its own without room for the games' packs (D222)
+  const packsShort = r?.places.find((p) => p.what === "atlas" && p.short > 0);
+  const gamesShort = (r?.short || 0) - (packsShort?.short || 0);
+  const room = () => { closeDialog(); go.set({ roomFor: gamesShort + (64 << 20) }); open({ page: "device" }); };
+  const freeFor = (p) => r.places.length < 2 ? "Free on this device" : p.what === "pc" ? "Free for PC games" : p.what === "atlas" ? "Free for maps and guides" : "Free for the rest";
   return html`<${Dialog} title="Start downloads" id="start-dialog" onSubmit=${start} busy=${busy} disabled=${!r || !n || r.short > 0} error=${error} cancelLabel="Not yet"
       submitLabel=${r ? `Start ${plural(n, "download")} (${bytes(r.size)})` : "Start"}>
     ${!r && !error ? html`<p class="muted">Asking the library what the games need…</p>` : null}
@@ -150,12 +155,13 @@ export function StartDialog() {
       <ul class="go-files" id="start-games">${r.games.map((g) => html`<li key=${g.id}><span>${g.title}</span><span class="muted">${bytes(g.size)}</span></li>`)}</ul>
       <dl class="go-facts" id="start-sum">
         <dt>Size on disc</dt><dd>${bytes(r.size)}</dd>
-        ${r.places.map((p) => html`<dt>${r.places.length > 1 ? (p.what === "pc" ? "Free for PC games" : "Free for the rest") : "Free on this device"}</dt><dd>${bytes(p.free)}</dd>
+        ${r.places.map((p) => html`<dt>${freeFor(p)}</dt><dd>${bytes(p.free)}</dd>
           <dt>Left after</dt><dd class=${p.size > p.free ? "danger-text" : ""}>${p.size > p.free ? `${bytes(p.size - p.free)} short` : bytes(p.free - p.size)}</dd>`)}
       </dl>
-      <p class="muted">They go in ${r.places.map((p) => p.folder).join(" and ")}, with the pictures and manuals chosen when each was queued.</p>
-      ${r.short > 0 ? html`<div class="warn-note" id="start-short"><span>There isn't room for all of them: ${bytes(r.short)} more is needed. Remove games from the queue, or make room on this device first.</span>
+      <p class="muted">They go in ${r.places.filter((p) => p.what !== "atlas").map((p) => p.folder).join(" and ")}, with the pictures and manuals chosen when each was queued${r.packs ? `, and their ticked packs of maps and guides (${bytes(r.packs)}) in Atlas's packs folder` : ""}.</p>
+      ${gamesShort > 0 ? html`<div class="warn-note" id="start-short"><span>There isn't room for all of them: ${bytes(gamesShort)} more is needed. Remove games from the queue, or make room on this device first.</span>
         <button type="button" class="ghost" id="start-room" onClick=${room}>Make room…</button></div>` : null}
+      ${packsShort ? html`<p class="warn-note" id="start-packs-short">There isn't room for their maps and guides in Atlas's packs folder, ${packsShort.folder}: ${bytes(packsShort.short)} more is needed on its drive. Make room there, or untick some packs on the games' pages first.</p>` : null}
     ` : null}
   <//>`;
 }

@@ -112,6 +112,10 @@ progress { accent-color: var(--tool); height: 8px; }
 .go-pack-what strong { overflow-wrap: anywhere; }
 .go-pack-what .muted { font-size: 13px; }
 .go-pack-on { color: var(--ok); font-weight: 600; }
+/* a pack's marks: 3D maps and video guides (Atlas's pack formats 11 and 12) */
+.go-pack-marks { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 2px; }
+.go-pack-mark { font-size: 11px; padding: 1px 6px; border-color: var(--steel-2); color: var(--graphite); font-weight: 600; }
+[data-view="big"] .go-pack-mark { font-size: 13px; padding: 2px 8px; }
 .go-pack-do { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 [data-view="big"] .go-pack { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 14px 20px; border-radius: 12px; }
 [data-view="big"] .go-pack-cover { width: 96px; }
