@@ -2082,13 +2082,15 @@ JPG_GREEN = base64.b64decode("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg
 JPG_BROWN = base64.b64decode("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAMABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AIQBRZ//2Q==")
 
 
-def atlas_pack(path, pack_id, title, version=7, updated="2026-11-10T10:00:00Z", game=None, site="Example Maps", made=False):
+def atlas_pack(path, pack_id, title, version=7, updated="2026-11-10T10:00:00Z", game=None, site="Example Maps", made=False, scene=False, videos=0):
     """A pack as Atlas Importer writes it (the Atlas pack contract, and docs/pack-file-format.md in
     Atlas's repository): a ZIP whose first entry is its description, atlaspack.json, then its
     small pictures under preview/ and its data. As built in Atlas's block A3, only a pack with
     small pictures is version 7; one of a lower version (6 here) still has the game, the site's
     name, its maps and its one entry of pages, without pictures. `made`: a map made in Atlas
-    (block A6), from no site, with the maker's own things under mine/ (version 5). Made-up
+    (block A6), from no site, with the maker's own things under mine/ (version 5). `scene`: its
+    first map has a 3D model (version 11, its model under scene/); `videos`: its pages are a video
+    guide of that many videos, listed in videos.json without their files (version 12). Made-up
     games and sites only."""
     d = {"format": "atlas-pack-file", "version": version, "packId": pack_id, "title": title, "packVersion": "1.0.0", "detail": "standard",
          "exportedAt": "2026-11-12T08:00:00Z", "exportedBy": {"name": "Atlas Importer", "version": "0.23.0", "platform": "linux"},
@@ -2109,6 +2111,19 @@ def atlas_pack(path, pack_id, title, version=7, updated="2026-11-10T10:00:00Z", 
         d["cover"] = "preview/map-1.jpg"
         d["maps"][0]["preview"], d["maps"][1]["preview"] = "preview/map-1.jpg", "preview/map-2.jpg"
         pictures = [("preview/map-1.jpg", JPG_GREEN), ("preview/map-2.jpg", JPG_BROWN)]
+    more = []
+    if scene:
+        d["version"] = max(d["version"], 11)
+        d["maps"][0]["scene"] = True
+        more += [("maps.json", json.dumps({"maps": [{"id": "map:world", "name": "The World", "worldTransform": [1, 0, 0, 1, 0, 0],
+                  "scene": {"cells": [{"id": "c0", "bounds": [0, 0, 100, 100], "lods": [{"level": 0, "file": "scene/world/c0-0.glb"}]}]}}, {"id": "map:caves", "name": "The Caves"}]})),
+                 ("scene/world/c0-0.glb", b"glTF" + struct.pack("<II", 2, 28) + bytes(16))]
+    if videos:
+        d["version"] = max(d["version"], 12)
+        d["guides"] = [{"title": f"{title} in Videos", "type": "video", "pages": videos}]
+        d["contents"]["guides"] = videos
+        more.append(("videos.json", json.dumps([{"id": f"v:video:v{n}", "title": f"Part {n}", "notKept": "leftOut",
+                                                 "source": {"url": f"https://clips.example/watch/v{n}", "site": "Clips"}} for n in range(1, videos + 1)])))
     mine = []
     if made:
         d["version"] = 5
@@ -2125,7 +2140,7 @@ def atlas_pack(path, pack_id, title, version=7, updated="2026-11-10T10:00:00Z", 
         for name, b in pictures:
             z.writestr(name, b)
         z.writestr("manifest.json", json.dumps({"id": pack_id}), compress_type=zipfile.ZIP_DEFLATED)
-        for name, b in mine:
+        for name, b in mine + more:
             z.writestr(name, b, compress_type=zipfile.ZIP_DEFLATED)
     return path
 
@@ -2166,7 +2181,7 @@ async def maps_page(pg, base, home, library):
     a_name, b_name = "Lantern Valley - Example Maps.atlaspack", "Lantern Valley Deluxe - Example Maps.atlaspack"
     atlas_pack(no_game / a_name, "lantern-valley-example-maps", "Lantern Valley")
     atlas_pack(no_game / b_name, "lantern-valley-deluxe-example-maps", "Lantern Valley Deluxe")
-    atlas_pack(no_game / "Future Pack - Example Maps.atlaspack", "future-pack", "Future Pack", version=11)
+    atlas_pack(no_game / "Future Pack - Example Maps.atlaspack", "future-pack", "Future Pack", version=13)
     (no_game / "Half Written - Example Maps.atlaspack.part").write_bytes(b"PK\x03\x04 not yet")
     await pg.click('.sidebar a[href="#/maps"]')
     said = await toast_text(pg, "Linked Lantern Valley", timeout=30000)
@@ -2186,7 +2201,7 @@ async def maps_page(pg, base, home, library):
     check("Maps and Guides (under the Library, D219) reads the packs Atlas Importer wrote: one whose game's title is certain is linked and moved into its game's folder as a change (D218), shown with its own cover, grouped by game; one that isn't is on To review; a newer format says why; a .part file is left alone",
           menu == "Maps and Guides" and "Linked Lantern Valley to Lantern Valley" in said and a_at.is_file() and not (no_game / a_name).exists()
           and [g["key"] for g in linked.get("games", [])] == ["gb/Lantern Valley (World)"] and linked.get("file") == f"Lantern Valley/{a_name}"
-          and len(tiles) == 3 and "1 pack to review" in review and future[2] == "Can't be read" and "in a newer format (version 11)" in (future[3] or "")
+          and len(tiles) == 3 and "1 pack to review" in review and future[2] == "Can't be read" and "in a newer format (version 13)" in (future[3] or "")
           and "Lantern Valley" in groups and "No game yet" in groups and cards == ["Maps and guides…", "A folder…"],
           (said, tiles, groups, review, linked, cards))
     # the pack's panel: its maps with their small pictures, its guides and wikis with their page counts
@@ -2366,7 +2381,35 @@ async def maps_page(pg, base, home, library):
     await toast_text(pg, "Removed")
     await pg.wait_for_selector(future_tile, state="detached", timeout=15000)
     check("a pack that can't be read says why in its panel (a newer format, with what wrote it), and Remove… sets it aside",
-          "in a newer format (version 11)" in error_said and "Atlas Importer 0.23.0" in error_said and not (no_game / "Future Pack - Example Maps.atlaspack").exists() and (no_game / "Half Written - Example Maps.atlaspack.part").is_file(), error_said)
+          "in a newer format (version 13)" in error_said and "Atlas Importer 0.23.0" in error_said and not (no_game / "Future Pack - Example Maps.atlaspack").exists() and (no_game / "Half Written - Example Maps.atlaspack.part").is_file(), error_said)
+    # Atlas 0.31.0's 3D maps (format 11) and 0.38.0's video guides (format 12): read, not refused,
+    # each card marked 3D or Video, the 3D map marked in the panel, the video guide listed with
+    # its videos (never as guide pages), and both kinds in the Has filter
+    atlas_pack(no_game / "Cinder Peak - Example Maps.atlaspack", "cinder-peak-example-maps", "Cinder Peak", scene=True)
+    atlas_pack(no_game / "Cinder Peak - Clips.atlaspack", "cinder-peak-clips", "Cinder Peak", site="Clips", videos=5)
+    three, clips = '#maps-items .lib-tile[data-id="cinder-peak-example-maps"]', '#maps-items .lib-tile[data-id="cinder-peak-clips"]'
+    await pg.wait_for_selector(three, timeout=40000)
+    await pg.wait_for_selector(clips, timeout=15000)
+    marks = {t: await pg.eval_on_selector_all(f"{t} .maps-mark", "els => els.map(e => e.textContent)") for t in (three, clips)}
+    await pg.click(three)
+    await pg.wait_for_selector('#maps-maps .maps-mark[data-mark="3d"]')
+    three_panel = await pg.inner_text("#maps-panel")
+    three_maps = await pg.eval_on_selector_all("#maps-maps li", "els => els.map(e => [e.dataset.map, !!e.querySelector('.maps-mark')])")
+    await pg.click(clips)
+    await pg.wait_for_selector('#maps-guides li[data-kind="video"]')
+    clips_panel = await pg.inner_text("#maps-panel")
+    await pg.screenshot(path=str(out / "99c-maps-video-guide.png"))
+    await pg.wait_for_selector('#filter-maps-kind [data-value="video"]', timeout=15000)
+    kinds = await pg.eval_on_selector_all("#filter-maps-kind [data-value]", "els => els.map(e => [e.dataset.value, e.innerText])")
+    await pg.click('#filter-maps-kind [data-value="3d"] input')
+    await pg.wait_for_function("() => [...document.querySelectorAll('#maps-items .lib-tile')].every(e => e.dataset.id === 'cinder-peak-example-maps')")
+    three_only = await pg.eval_on_selector_all("#maps-items .lib-tile", "els => els.map(e => e.dataset.id)")
+    await pg.click('#filter-maps-kind [data-value="3d"] input')
+    check("a pack with a 3D map (format 11) and one with a video guide (format 12) are read: their cards are marked 3D and Video, the 3D map is marked in the panel, the video guide is listed with its videos, and the Has filter has 3D maps and Videos",
+          marks == {three: ["3D"], clips: ["Video"]} and three_maps == [["map:world", True], ["map:caves", False]] and "format 11" in three_panel
+          and "Guides, wikis and videos" in clips_panel and "Cinder Peak in Videos" in clips_panel and "5 videos" in clips_panel and "guide page" not in clips_panel and "format 12" in clips_panel
+          and dict(kinds).get("3d", "").startswith("3D maps") and dict(kinds).get("video", "").startswith("Videos") and three_only == ["cinder-peak-example-maps"],
+          (marks, three_maps, three_panel[:400], clips_panel[:400], kinds, three_only))
 
 
 async def guidebooks_page(pg, base, home, library):

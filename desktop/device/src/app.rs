@@ -252,6 +252,9 @@ pub struct App {
     /// what an install is doing
     atlas_source: Mutex<atlas_install::Source>,
     atlas_progress: Mutex<atlas_install::Progress>,
+    /// Why Go's packs in a folder used before weren't moved into Atlas's packs folder the
+    /// last time they were to be (no room on its drive), for Settings; empty: nothing's left
+    packs_not_moved: Mutex<String>,
 }
 
 /// Who sets the sync in the background up, what went wrong setting it up last, and whether
@@ -341,7 +344,7 @@ impl App {
                     }
                 }),
             );
-            App { data: data.to_path_buf(), kind: kind.into(), homes: Mutex::new(homes), secrets, settings: Mutex::new(settings), catalogue, queue, sync: Mutex::default(), checking: Mutex::default(), held: Mutex::default(), events, me: me.clone(), looked: Mutex::default(), own: Mutex::default(), root: Mutex::new(PathBuf::from("/")), saving: Mutex::new(false), background: Mutex::default(), alone, atlas_source: Mutex::default(), atlas_progress: Mutex::default() }
+            App { data: data.to_path_buf(), kind: kind.into(), homes: Mutex::new(homes), secrets, settings: Mutex::new(settings), catalogue, queue, sync: Mutex::default(), checking: Mutex::default(), held: Mutex::default(), events, me: me.clone(), looked: Mutex::default(), own: Mutex::default(), root: Mutex::new(PathBuf::from("/")), saving: Mutex::new(false), background: Mutex::default(), alone, atlas_source: Mutex::default(), atlas_progress: Mutex::default(), packs_not_moved: Mutex::default() }
         });
         if alone {
             return Ok(app);
@@ -549,13 +552,21 @@ impl App {
         let (now, from) = self.packs_folder_from(&home);
         let olds: std::collections::BTreeSet<PathBuf> = rec.delivered.iter().filter(|e| e.folder != now && e.there()).map(|e| e.folder.clone()).collect();
         let mut moved = 0;
+        let mut why = vec![];
         for old in &olds {
             match packs::move_from(&self.data, old, &now, from != packs::FolderFrom::Atlas) {
                 Ok(n) => moved += n,
-                Err(e) => eprintln!("Game Repo Go: the packs in {} couldn't be moved into Atlas's packs folder {}: {e:#}", old.display(), now.display()),
+                Err(e) => {
+                    eprintln!("Game Repo Go: the packs in {} couldn't be moved into Atlas's packs folder {}: {e:#}", old.display(), now.display());
+                    why.push(format!("{e:#}"));
+                }
             }
         }
-        if moved > 0 {
+        // what's left where it was, and why, for Settings › Maps and guides for Atlas
+        let why = why.join(" ");
+        let told = std::mem::replace(&mut *self.packs_not_moved.lock().unwrap_or_else(|e| e.into_inner()), why.clone()) != why;
+        // the status read again (Settings shows why, or no longer)
+        if moved > 0 || told {
             self.changed("device");
         }
     }
@@ -754,7 +765,9 @@ impl App {
         // Show in Atlas (D224): the pack Atlas is asked for, when one is in its packs folder
         let ids: Vec<&str> = items.iter().filter_map(|p| p["pack_id"].as_str()).collect();
         let show = packs::to_show(&rec, &folder, &ids);
-        json!({ "offered": true, "on": s.atlas_packs, "folder": folder, "items": items, "show": show })
+        // the space free on the packs folder's drive, for Download its ticked packs
+        let free = crate::free_at(&folder);
+        json!({ "offered": true, "on": s.atlas_packs, "folder": folder, "free": free, "items": items, "show": show })
     }
 
     /// *Show in Atlas* on a game's page (D224): Atlas started with `--show-pack` and the
@@ -860,7 +873,9 @@ impl App {
                 v
             })
             .collect();
-        Ok(json!({ "offered": true, "on": self.settings().atlas_packs, "folder": folder, "items": items, "unreadable": list.unreadable, "offline": !error.is_empty(), "error": error, "at": at }))
+        // the space free on the packs folder's drive, so a pack that can't fit says so before Install
+        let free = crate::free_at(&folder);
+        Ok(json!({ "offered": true, "on": self.settings().atlas_packs, "folder": folder, "free": free, "items": items, "unreadable": list.unreadable, "offline": !error.is_empty(), "error": error, "at": at }))
     }
 
     /// Install on Maps and guides (D225): a pack fetched by its packId through the queue (in
@@ -873,7 +888,19 @@ impl App {
         if self.server().is_none() {
             bail!("This device isn't paired with a library: pair it in Settings.");
         }
-        let title = self.kept_packs().and_then(|l| l.items.into_iter().find(|p| p.pack.pack_id == pack)).map(|p| p.pack.title).unwrap_or_else(|| pack.to_string());
+        let listed = self.kept_packs().and_then(|l| l.items.into_iter().find(|p| p.pack.pack_id == pack));
+        // room for it in Atlas's packs folder first (a pack with 3D models or videos can be
+        // gigabytes), unless a file of it is there already and it's only kept on its own
+        if let Some(p) = &listed {
+            let (folder, free) = self.packs_room();
+            if packs::file_here(&packs::load(&self.data), &folder, pack).is_none() {
+                if let Some(free) = free.filter(|&free| p.pack.size > free) {
+                    let (need, free) = (crate::size_words(p.pack.size), crate::size_words(free));
+                    bail!("There isn't room for {} in Atlas's packs folder, {}: it needs {need}, and its drive has {free} free. Make room there, then try again.", p.pack.title, folder.display());
+                }
+            }
+        }
+        let title = listed.map(|p| p.pack.title).unwrap_or_else(|| pack.to_string());
         let item = queue::Item { key: queue::pack_key(pack), title, pack: pack.to_string(), packs_only: true, ..Default::default() };
         let ids = self.queue.add(vec![item]);
         self.changed("device");
@@ -985,6 +1012,22 @@ impl App {
         }
         self.changed("device");
         Ok(v)
+    }
+
+    /// *Download its ticked packs* on a game's page (D222): its ticked packs not in Atlas's
+    /// packs folder yet, once there's room for them there, brought in Downloads.
+    fn download_packs(&self, key: &str) -> Result<Vec<u64>> {
+        if self.settings().atlas_packs && self.packs_offered() {
+            let details = self.catalogue.details(self.server().as_ref(), key).unwrap_or(None);
+            let view = self.packs_view(key, details.as_ref());
+            let missing = view["items"].as_array().into_iter().flatten().filter(|p| p["ticked"] == true && p["here"] != true && p.get("theirs").is_none());
+            let size: u64 = missing.map(|p| p["size"].as_u64().unwrap_or(0)).sum();
+            if let Some(free) = view["free"].as_u64().filter(|&free| size > free) {
+                let (need, free) = (crate::size_words(size), crate::size_words(free));
+                bail!("There isn't room for its ticked packs in Atlas's packs folder, {}: they need {need}, and its drive has {free} free. Make room there, then try again.", view["folder"].as_str().unwrap_or(""));
+            }
+        }
+        self.get_packs(key)
     }
 
     /// A game's ticked packs brought to this device, for a game it has (D222): in Downloads.
@@ -1099,7 +1142,7 @@ impl App {
             // a game's packs of maps and guides for Atlas (D222)
             "guidebook_tick" => self.guidebook_tick(&arg::<String>(args, "key")?, &arg::<String>(args, "pack")?, &arg::<String>(args, "guidebook")?, arg::<bool>(args, "on")?)?,
             "pack_tick" => self.pack_tick(&arg::<String>(args, "key")?, &arg::<String>(args, "pack")?, arg::<bool>(args, "on")?)?,
-            "packs_get" => json!({ "queued": self.get_packs(&arg::<String>(args, "key")?)? }),
+            "packs_get" => json!({ "queued": self.download_packs(&arg::<String>(args, "key")?)? }),
             // Show in Atlas (D224)
             "atlas_show" => self.atlas_show(&arg_or::<String>(args, "key"), &arg_or::<String>(args, "pack"))?,
             // Maps and guides: the library's packs, each put in Atlas's packs folder on its own (D225)
@@ -1416,6 +1459,8 @@ impl App {
                     "atlas_unusable": match atlas_says { packs::AtlasSays::Unusable(why) => Some(why), _ => None },
                     "missing": !folder.is_dir(), "settings_file": packs::atlas_settings_file(&home),
                     "delivered": packs::load(&self.data).delivered.iter().filter(|e| e.here()).count(),
+                    // packs in a folder used before that couldn't be moved here (no room)
+                    "not_moved": Some(self.packs_not_moved.lock().unwrap_or_else(|e| e.into_inner()).clone()).filter(|w| !w.is_empty()),
                     "program": found.as_ref().ok(), "program_set": !s.atlas_program.trim().is_empty(), "program_missing": found.as_ref().err().map(|e| e.to_string()) })
             }),
         })
@@ -1998,7 +2043,12 @@ impl App {
         // a PC game being unpacked on the library: its size as the list has it
         let waiting: u64 = plan.waiting.iter().filter_map(|k| self.catalogue.game(k)).map(|g| g.size).sum();
         let (games, to_fetch) = (games + waiting, to_fetch + waiting);
-        let packs = json!({ "count": pack_files.len(), "size": pack_files.iter().map(|f| f.size).sum::<u64>(), "folder": d.places.get(packs::PLACE) });
+        // Atlas's packs folder can be on another drive (in the user's own folder, say): then
+        // the packs are counted against its free space, not the games' (`apart`)
+        let atlas = d.places.get(packs::PLACE);
+        let apart = atlas.is_some_and(|f| !crate::same_drive(f, &d.places[place]));
+        let packs_free = atlas.filter(|_| apart).map(|f| crate::free_at(f).unwrap_or(0)).unwrap_or(free);
+        let packs = json!({ "count": pack_files.len(), "size": pack_files.iter().map(|f| f.size).sum::<u64>(), "folder": atlas, "apart": apart, "free": packs_free });
         Ok(json!({ "games": keys.len(), "size": games, "kinds": kinds, "to_fetch": to_fetch, "free": free, "left": plan.left, "notes": plan.notes, "unpacking": plan.waiting.len(), "packs": packs }))
     }
 
@@ -2044,20 +2094,25 @@ impl App {
     }
 
     /// What starting the queued games takes (D114): each one's size on disc (what's still to
-    /// fetch, its media and manual too), the whole, and the space free where they go (the
-    /// ROMs folder's drive, and the PC games folder's when that's another).
+    /// fetch, its media and manual too, and its ticked packs for Atlas), the whole, and the
+    /// space free where they go (the ROMs folder's drive, and the PC games folder's and Atlas's
+    /// packs folder's when either is on another).
     fn start_summary(&self) -> Result<Value> {
         let items = self.queue.queued();
         let s = self.server().ok_or_else(|| anyhow!("This device isn't paired with a library: pair it in Settings."))?;
         let d = self.device()?;
-        let base = self.options();
+        let mut base = self.options();
+        // the games' ticked packs for Atlas, as the queue asks for them (D222)
+        base.packs = d.places.contains_key(packs::PLACE);
+        base.packs_left = packs::left_out(&self.data);
+        base.guidebooks_left = packs::guidebooks_left(&self.data);
         // one plan for the games asked for with the same choices
         let mut groups: BTreeMap<(Vec<String>, bool, bool), Vec<&queue::Item>> = BTreeMap::new();
         for it in &items {
             groups.entry((it.media.clone(), it.manuals, it.media_only)).or_default().push(it);
         }
         let mut games = vec![];
-        let (mut roms, mut pc) = (0u64, 0u64);
+        let (mut roms, mut pc, mut atlas) = (0u64, 0u64, 0u64);
         let mut counted: HashSet<(String, String)> = HashSet::new();
         let pc_place = |p: &str| matches!(p, "pc" | "pcmedia" | "startmenu");
         for ((media, manuals, media_only), its) in groups {
@@ -2079,23 +2134,33 @@ impl App {
             }
             for f in todo.iter().map(|&i| &plan.files[i]) {
                 if counted.insert((f.place.clone(), f.path.clone())) {
-                    *if pc_place(&f.place) { &mut pc } else { &mut roms } += f.size;
+                    *if packs::is_pack(f) {
+                        &mut atlas
+                    } else if pc_place(&f.place) {
+                        &mut pc
+                    } else {
+                        &mut roms
+                    } += f.size;
                 }
             }
         }
-        let free = |place: &str| fs4::available_space(crate::existing(&d.places[place])).unwrap_or(0);
-        let mut places = vec![json!({ "what": "roms", "folder": d.places["roms"], "size": roms, "free": free("roms") })];
-        let mut short = roms.saturating_sub(free("roms"));
+        let mut needs: Vec<(&str, &Path, u64)> = vec![("roms", &d.places["roms"], roms)];
         if pc > 0 && d.places.contains_key("pc") {
-            if crate::same_drive(&d.places["pc"], &d.places["roms"]) {
-                places[0]["size"] = json!(roms + pc);
-                short = (roms + pc).saturating_sub(free("roms"));
-            } else {
-                places.push(json!({ "what": "pc", "folder": d.places["pc"], "size": pc, "free": free("pc") }));
-                short += pc.saturating_sub(free("pc"));
-            }
+            needs.push(("pc", &d.places["pc"], pc));
         }
-        Ok(json!({ "games": games, "size": roms + pc, "places": places, "short": short }))
+        if atlas > 0 && d.places.contains_key(packs::PLACE) {
+            needs.push((packs::PLACE, &d.places[packs::PLACE], atlas));
+        }
+        Ok(summary_of(games, atlas, &crate::rooms(&needs, crate::same_drive, |p| crate::free_at(p).unwrap_or(0))))
+    }
+
+    /// The room for packs coming to Atlas's packs folder (Maps and guides' Install, a game's
+    /// *Download its ticked packs*): the folder, and the space free on its drive (None: it
+    /// can't be read).
+    fn packs_room(&self) -> (PathBuf, Option<u64>) {
+        let folder = self.packs_folder(&self.home());
+        let free = crate::free_at(&folder);
+        (folder, free)
     }
 
     /// Media added on its own to a game on the device (D102): one the client added, or one
@@ -2129,7 +2194,35 @@ impl App {
     }
 }
 
+/// Start downloads…' summary (D114): the games, the whole, the bytes of their packs for Atlas
+/// in it, each drive's room (what's coming to it, its free space and how much more it needs),
+/// and how much more is needed in all (0: there's room).
+fn summary_of(games: Vec<Value>, packs: u64, rooms: &[crate::Room]) -> Value {
+    let places: Vec<Value> = rooms.iter().map(|r| json!({ "what": r.what, "folder": r.folder, "size": r.size, "free": r.free, "short": r.short() })).collect();
+    let short: u64 = rooms.iter().map(crate::Room::short).sum();
+    json!({ "games": games, "size": rooms.iter().map(|r| r.size).sum::<u64>(), "packs": packs, "places": places, "short": short })
+}
+
 /// The device's name, as the library shows it until it's named in Settings.
 pub fn device_name() -> String {
     std::env::var("COMPUTERNAME").or_else(|_| std::env::var("HOSTNAME")).ok().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| "Game Repo Go".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Start downloads…' summary: the packs on a drive of their own are a place of their own,
+    /// and what they're short of counts in the whole.
+    #[test]
+    fn the_start_summary_counts_the_packs_against_their_own_drive() {
+        let rooms = [
+            crate::Room { what: "roms".into(), folder: PathBuf::from("/a/ROMs"), size: 900, free: 1000 },
+            crate::Room { what: packs::PLACE.into(), folder: PathBuf::from("/b/Atlas/Packs"), size: 400, free: 300 },
+        ];
+        let v = summary_of(vec![json!({ "id": 1 })], 400, &rooms);
+        assert_eq!((v["size"].as_u64(), v["packs"].as_u64(), v["short"].as_u64()), (Some(1300), Some(400), Some(100)));
+        let places: Vec<(&str, u64, u64)> = v["places"].as_array().unwrap().iter().map(|p| (p["what"].as_str().unwrap(), p["size"].as_u64().unwrap(), p["short"].as_u64().unwrap())).collect();
+        assert_eq!(places, [("roms", 900, 0), ("atlas", 400, 100)]);
+    }
 }

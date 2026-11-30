@@ -180,6 +180,109 @@ fn same_drive(a: &Path, b: &Path) -> bool {
     }
 }
 
+/// The space free on the drive a folder is on (the nearest folder of it that's there); None
+/// when the system can't say.
+pub(crate) fn free_at(p: &Path) -> Option<u64> {
+    fs4::available_space(existing(p)).ok()
+}
+
+/// A size as Game Repo Go's pages say it ("1.5 GB", as `format.js`'s `bytes`), for a sentence.
+pub fn size_words(n: u64) -> String {
+    let units = ["B", "KB", "MB", "GB", "TB"];
+    let (mut v, mut i) = (n as f64, 0);
+    while v >= 1024.0 && i < units.len() - 1 {
+        v /= 1024.0;
+        i += 1;
+    }
+    if v < 10.0 && i > 0 {
+        format!("{v:.1} {}", units[i])
+    } else {
+        format!("{} {}", v.round(), units[i])
+    }
+}
+
+/// What's coming to one drive, against its free space: the folders going on it counted
+/// together under the first of them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Room {
+    /// The place it's for (`roms`, `pc`, `atlas`): the first one given on that drive
+    pub what: String,
+    pub folder: PathBuf,
+    /// The bytes coming to the drive, and the space free on it
+    pub size: u64,
+    pub free: u64,
+}
+
+impl Room {
+    /// How much more room the drive needs; 0: there's room.
+    pub fn short(&self) -> u64 {
+        self.size.saturating_sub(self.free)
+    }
+}
+
+/// Each drive's room for what's coming (the places' folders and their bytes, in order):
+/// folders on the same drive (`same`) are counted together under the first of them, against
+/// that drive's free space (`free`, asked once a drive). Atlas's packs folder can be on
+/// another drive than the ROMs folder, as the PC games folder can.
+pub fn rooms(needs: &[(&str, &Path, u64)], same: impl Fn(&Path, &Path) -> bool, free: impl Fn(&Path) -> u64) -> Vec<Room> {
+    let mut out: Vec<Room> = vec![];
+    for (what, folder, size) in needs {
+        match out.iter_mut().find(|r| same(&r.folder, folder)) {
+            Some(r) => r.size += size,
+            None => out.push(Room { what: what.to_string(), folder: folder.to_path_buf(), size: *size, free: free(folder) }),
+        }
+    }
+    out
+}
+
+/// Why what's coming can't be written, in a sentence, for the first drive without room for
+/// it; None: there's room on every one.
+pub fn no_room(rooms: &[Room]) -> Option<String> {
+    let r = rooms.iter().find(|r| r.short() > 0)?;
+    let (need, free, folder) = (size_words(r.size), size_words(r.free), r.folder.display());
+    Some(if r.what == packs::PLACE {
+        format!("There isn't room in Atlas's packs folder, {folder}, for the maps and guides: they need {need}, and its drive has {free} free. Make room there, then try again.")
+    } else {
+        format!("There isn't room in {folder}: this needs {need}, and its drive has {free} free. Make room on this device, then try again.")
+    })
+}
+
+/// The bytes a plan's files still to come need in each place, what's kept of them already
+/// counted in, Atlas's packs folder last (so a drive it shares is said as the other place's).
+fn room_needs(d: &Device, plan: &Plan, todo: &[usize]) -> Vec<(String, PathBuf, u64)> {
+    let mut needs: Vec<(String, PathBuf, u64)> = vec![];
+    for &i in todo {
+        let f = &plan.files[i];
+        let Some(folder) = d.places.get(&f.place) else { continue };
+        let kept = part_of(d, f).ok().and_then(|p| std::fs::metadata(p).ok()).map_or(0, |m| m.len());
+        let left = f.size.saturating_sub(kept);
+        match needs.iter_mut().find(|n| n.0 == f.place) {
+            Some(n) => n.2 += left,
+            None => needs.push((f.place.clone(), folder.clone(), left)),
+        }
+    }
+    needs.sort_by_key(|n| n.0 == packs::PLACE);
+    needs
+}
+
+/// Before a plan's files are fetched: room for them on each drive they go to (a pack in
+/// Atlas's packs folder can be hundreds of megabytes, or many gigabytes with its videos), else
+/// why not, before anything is downloaded. A drive whose free space can't be read is taken to
+/// have room, as before.
+fn check_room(d: &Device, plan: &Plan, todo: &[usize]) -> Result<()> {
+    let needs = room_needs(d, plan, todo);
+    let needs: Vec<(&str, &Path, u64)> = needs.iter().map(|(w, f, n)| (w.as_str(), f.as_path(), *n)).collect();
+    match no_room(&rooms(&needs, same_drive, |p| free_at(p).unwrap_or(u64::MAX))) {
+        Some(why) => bail!("{why}"),
+        None => Ok(()),
+    }
+}
+
+/// Whether an error is a drive being full.
+fn is_full(e: &anyhow::Error) -> bool {
+    e.chain().any(|c| c.downcast_ref::<std::io::Error>().is_some_and(|io| matches!(io.kind(), std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded)))
+}
+
 /// What an AppImage sets for its own libraries, which the programs Go starts mustn't get.
 const APPIMAGE_ENV: &[&str] = &[
     "APPDIR", "APPIMAGE", "ARGV0", "OWD", "LD_LIBRARY_PATH", "LD_PRELOAD", "GDK_PIXBUF_MODULE_FILE", "GDK_PIXBUF_MODULEDIR", "GIO_MODULE_DIR",
@@ -509,12 +612,14 @@ pub fn add(s: &Server, d: &Device, keys: &[String], o: &AddOptions, progress: &m
 pub fn add_planned(s: &Server, d: &Device, plan: &Plan, keys: &[String], o: &AddOptions, watch: Watch, progress: &mut dyn FnMut(&str)) -> Result<Added> {
     let plan = &keep_theirs(d, plan);
     let (todo, there) = to_fetch(d, plan)?;
+    // nothing fetched that can't fit: said before it starts, what's kept of it left as it is
+    check_room(d, plan, &todo)?;
     let mut out = Added { left: plan.left.clone(), notes: plan.notes.clone(), there, ..Default::default() };
     progress(&format!("{} files to fetch, {} there already", todo.len(), out.there));
     let sha1s: Arc<Mutex<BTreeMap<usize, String>>> = Arc::default();
     let queue = Arc::new(Mutex::new(todo.clone()));
     let fetched = Arc::new(Mutex::new(0u64));
-    let failed: Arc<Mutex<Vec<(String, anyhow::Error)>>> = Arc::default();
+    let failed: Arc<Mutex<Vec<(usize, anyhow::Error)>>> = Arc::default();
     std::thread::scope(|sc| {
         for _ in 0..o.at_once.clamp(1, api::DOWNLOADS) {
             let (queue, sha1s, fetched, failed) = (queue.clone(), sha1s.clone(), fetched.clone(), failed.clone());
@@ -526,7 +631,7 @@ pub fn add_planned(s: &Server, d: &Device, plan: &Plan, keys: &[String], o: &Add
                         *fetched.lock().unwrap() += n;
                         sha1s.lock().unwrap().insert(i, h);
                     }
-                    Err(e) => failed.lock().unwrap().push((f.path.clone(), e)),
+                    Err(e) => failed.lock().unwrap().push((i, e)),
                 }
             });
         }
@@ -540,9 +645,16 @@ pub fn add_planned(s: &Server, d: &Device, plan: &Plan, keys: &[String], o: &Add
         if let Some(at) = failed.iter().position(|(_, e)| e.is::<client::Refused>() || e.is::<Damaged>()) {
             return Err(failed.remove(at).1);
         }
+        // a drive that filled up while they came (something else wrote to it meanwhile): what
+        // came is kept, to go on from once there's room
+        if let Some(at) = failed.iter().position(|(_, e)| is_full(e)) {
+            let f = &plan.files[failed[at].0];
+            let folder = d.places.get(&f.place).map(|p| p.display().to_string()).unwrap_or_default();
+            bail!("The drive of {folder} filled up while {} came. What came of it is kept: make room there, then try again to go on.", f.path);
+        }
         let n = failed.len();
-        let (path, e) = failed.remove(0);
-        return Err(e.context(format!("{n} of the files didn't come (the first, {path})")));
+        let (i, e) = failed.remove(0);
+        return Err(e.context(format!("{n} of the files didn't come (the first, {})", plan.files[i].path)));
     }
     out.files = todo.len();
     out.bytes = *fetched.lock().unwrap();
@@ -895,6 +1007,77 @@ mod tests {
         let paths: Vec<&str> = kept.files.iter().map(|f| f.path.as_str()).collect();
         assert_eq!(paths, vec!["gb/Mine (USA).gb", "Gambatte/New (USA).cht"]);
         assert_eq!(kept.notes.len(), 1);
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn sizes_are_said_as_the_pages_say_them() {
+        assert_eq!(size_words(0), "0 B");
+        assert_eq!(size_words(900), "900 B");
+        assert_eq!(size_words(1536), "1.5 KB");
+        assert_eq!(size_words(300 << 20), "300 MB");
+        assert_eq!(size_words(5 << 30), "5.0 GB");
+        assert_eq!(size_words(64 << 30), "64 GB");
+    }
+
+    /// Atlas's packs folder can be on another drive than the ROMs folder (in the user's own
+    /// folder, say): the packs are counted against its free space there, and with the games
+    /// when it's the same drive. Drives here are a path's first folder (`/a`, `/b`).
+    #[test]
+    fn each_drive_is_counted_against_its_own_free_space() {
+        let drive = |p: &Path| p.components().nth(1).map(|c| c.as_os_str().to_owned());
+        let same = |x: &Path, y: &Path| drive(x) == drive(y);
+        let free = |p: &Path| if drive(p) == drive(Path::new("/a/x")) { 1000 } else { 300 };
+        let (roms, pc) = (Path::new("/a/ROMs"), Path::new("/a/Games"));
+        // the packs on a drive of their own, without room for them there
+        let r = rooms(&[("roms", roms, 600), ("pc", pc, 300), (packs::PLACE, Path::new("/b/Atlas/Packs"), 400)], same, free);
+        assert_eq!(r.iter().map(|r| (r.what.as_str(), r.size, r.free, r.short())).collect::<Vec<_>>(), [("roms", 900, 1000, 0), ("atlas", 400, 300, 100)]);
+        let why = no_room(&r).unwrap();
+        assert!(why.starts_with("There isn't room in Atlas's packs folder, ") && why.ends_with(", for the maps and guides: they need 400 B, and its drive has 300 B free. Make room there, then try again."), "{why}");
+        // with room for them there
+        let r = rooms(&[("roms", roms, 600), (packs::PLACE, Path::new("/b/Atlas/Packs"), 300)], same, free);
+        assert_eq!(no_room(&r), None);
+        // on the ROMs folder's drive: counted with the games, which fit alone but not with them
+        let r = rooms(&[("roms", roms, 600), ("pc", pc, 300), (packs::PLACE, Path::new("/a/Atlas/Packs"), 101)], same, free);
+        assert_eq!(r.iter().map(|r| (r.what.as_str(), r.size, r.short())).collect::<Vec<_>>(), [("roms", 1001, 1)]);
+        let why = no_room(&r).unwrap();
+        assert!(why.starts_with("There isn't room in ") && why.ends_with(": this needs 1001 B, and its drive has 1000 B free. Make room on this device, then try again."), "{why}");
+        let r = rooms(&[("roms", roms, 600), ("pc", pc, 300), (packs::PLACE, Path::new("/a/Atlas/Packs"), 100)], same, free);
+        assert_eq!(no_room(&r), None);
+    }
+
+    /// Before a plan's files are fetched: what's still to come in each place, a part kept
+    /// counted in, the packs last; and a pack that can't fit is refused before anything comes.
+    #[test]
+    fn a_plan_that_cant_fit_is_refused_before_it_comes() {
+        let home = std::env::temp_dir().join(format!("gamerepo-device-room-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&home);
+        std::fs::create_dir_all(home.join("ES-DE/settings")).unwrap();
+        std::fs::write(home.join("ES-DE/settings/es_settings.xml"), "<?xml version=\"1.0\"?>\n").unwrap();
+        let mut d = Device::open(&home).unwrap();
+        d.places.insert(packs::PLACE.into(), home.join("Atlas").join("Packs"));
+        d.data = Some(home.join("go"));
+        let pack = |size: u64| gamerepo_wire::File { place: packs::PLACE.into(), path: "Delta - Maps.atlaspack".into(), role: packs::ROLE.into(), pack: "delta".into(), size, ..Default::default() };
+        let game = |size: u64| gamerepo_wire::File { place: "roms".into(), path: "gb/Delta (World).gb".into(), role: "game".into(), size, ..Default::default() };
+        // a pack ahead of the game in the plan, and 40 bytes of the game kept from before
+        let plan = Plan { files: vec![pack(500), game(100)], ..Default::default() };
+        let part = part_of(&d, &plan.files[1]).unwrap();
+        std::fs::create_dir_all(part.parent().unwrap()).unwrap();
+        std::fs::write(&part, [0u8; 40]).unwrap();
+        assert_eq!(room_needs(&d, &plan, &[0, 1]), [("roms".to_string(), d.places["roms"].clone(), 60), (packs::PLACE.to_string(), d.places[packs::PLACE].clone(), 500)]);
+        assert!(check_room(&d, &plan, &[0, 1]).is_ok());
+        // a pack on its own of 64 PB: no drive has room for it, said before anything is fetched
+        let big = Plan { files: vec![pack(1 << 56)], ..Default::default() };
+        let why = check_room(&d, &big, &[0]).unwrap_err().to_string();
+        assert!(why.starts_with("There isn't room in Atlas's packs folder, ") && why.contains(", for the maps and guides: they need 65536 TB, and its drive has "), "{why}");
+        // with a game on the same drive: said of the game's folder, the first on that drive
+        let both = Plan { files: vec![pack(1 << 56), game(100)], ..Default::default() };
+        assert!(check_room(&d, &both, &[0, 1]).unwrap_err().to_string().starts_with(&format!("There isn't room in {}: ", d.places["roms"].display())));
+        assert!(part.exists(), "what's kept of the game is left as it is");
+        // a game too big: said of its folder
+        let big = Plan { files: vec![game(1 << 56)], ..Default::default() };
+        let why = check_room(&d, &big, &[0]).unwrap_err().to_string();
+        assert!(why.starts_with(&format!("There isn't room in {}: this needs ", d.places["roms"].display())), "{why}");
         let _ = std::fs::remove_dir_all(&home);
     }
 }

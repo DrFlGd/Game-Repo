@@ -30,7 +30,7 @@ const fail = (e) => toast(err(e), 8000);
 /** What a pack is to the page: linked to a game, on To review, or left with no game. */
 const STATUS = { linked: "Linked to a game", review: "To review", nogame: "Left with no game", unreadable: "Can't be read" };
 const status = (p) => (p.unreadable ? "unreadable" : p.games?.length ? "linked" : p.left || p.guidebook ? "nogame" : "review");
-const KIND = { map: "Maps", guide: "Guides", wiki: "Wiki pages", guidebook: "Guidebooks" };
+const KIND = { map: "Maps", "3d": "3D maps", guide: "Guides", wiki: "Wiki pages", video: "Videos", guidebook: "Guidebooks" };
 const DETAIL = { overview: "Overview", standard: "Standard", full: "Full" };
 
 /** How long ago an instant was, in plain words: "today", "3 days ago", "2 months ago". */
@@ -50,19 +50,39 @@ const day = (iso) => (iso ? String(iso).slice(0, 10) : null);
 const many = (n, one, more) => `${Number(n).toLocaleString()} ${n === 1 ? one : more}`;
 const pagesOf = (list) => list.reduce((n, g) => n + (g.pages || 0), 0);
 
-/** A pack's counts: its maps, locations, guides' and wiki pages (from its description). */
+/** A pack's pages by kind: its guides (a type not known is a guide), its wikis and its video guides (format 12). */
+const guidesOf = (p) => ({
+  guides: (p.guides || []).filter((g) => g.kind !== "wiki" && g.kind !== "video"),
+  wikis: (p.guides || []).filter((g) => g.kind === "wiki"),
+  videos: (p.guides || []).filter((g) => g.kind === "video"),
+});
+
+/** A pack's counts: its maps, locations, guides' and wiki pages, and videos (from its description). A video guide's pages
+ *  are its videos, one each, so they're counted as videos, never as guide pages; `contents.videos` (the videos listed,
+ *  which a later Atlas writes) when the description says it. */
 export function packCounts(p) {
   const c = p.contents || {};
-  const guides = (p.guides || []).filter((g) => g.kind !== "wiki");
-  const wikis = (p.guides || []).filter((g) => g.kind === "wiki");
+  const { guides, wikis, videos } = guidesOf(p);
   const maps = p.maps?.length || c.maps || 0;
+  const nVideos = c.videos || pagesOf(videos);
   return [
     maps ? plural(maps, "map", "maps") : null,
     c.locations ? many(c.locations, "location", "locations") : null,
     guides.length ? plural(pagesOf(guides) || guides.length, "guide page", "guide pages") : !p.guides?.length && c.guides ? plural(c.guides, "guide page", "guide pages") : null,
     wikis.length ? plural(pagesOf(wikis) || wikis.length, "wiki page", "wiki pages") : null,
+    nVideos ? plural(nVideos, "video", "videos") : videos.length ? "a video guide" : null,
   ].filter(Boolean);
 }
+
+/** A small mark ("3D", "Video") in the style of the page's other marks. */
+const mark = (kind, text, why) => html`<span class="pc-badge maps-mark" data-mark=${kind} title=${why}>${text}</span>`;
+
+/** A pack's marks (Atlas 0.31.0's 3D maps, 0.38.0's video guides): "3D" when a map in it has a 3D model, "Video" when
+ *  it has a video guide or videos. Game Repo only says so: it never opens a model, nor fetches a video. */
+export const packMarks = (p) => [
+  p.has_3d ? mark("3d", "3D", "A map in it has a 3D model, which Atlas shows") : null,
+  p.has_video ? mark("video", "Video", "It has videos, which Atlas plays") : null,
+].filter(Boolean);
 
 /** Where a pack is from (`Description::from_words`: the pack's own word, D231, else the contract's rule): its site, "Made in Atlas", "Made in Atlas Map Maker", "Came with an app", "Guidebooks" or "Magazines". */
 export const packFrom = (p) => p.from || null;
@@ -211,7 +231,7 @@ const thumb = (p, px = 512) => (p ? libraryUrl(`~thumb/${px}/${p}`) : null);
 const atlasPic = (p, n) => (n != null && p.path ? libraryUrl(`~atlas/${n}/${encodeURIComponent(p.id)}/${p.path}`) : null);
 /** A pack's pictures: the one chosen for it, else its own cover; else a plain card with its mark. */
 const pics = (p, px) => [thumb(p.picture_path, px), atlasPic(p, p.cover_n)];
-const noPic = (p) => ({ icon: p.unreadable ? "alert" : p.kinds?.[0] === "guide" || p.sort === "guidebooks" || p.sort === "magazines" ? "book" : p.kinds?.[0] === "wiki" ? "wiki" : "map", colour: systemColour(p.games?.[0]?.platform || "maps") });
+const noPic = (p) => ({ icon: p.unreadable ? "alert" : p.kinds?.[0] === "guide" || p.sort === "guidebooks" || p.sort === "magazines" ? "book" : p.kinds?.[0] === "wiki" ? "wiki" : p.kinds?.[0] === "video" ? "video" : "map", colour: systemColour(p.games?.[0]?.platform || "maps") });
 const gameTitle = (p) => p.games?.[0]?.title || p.game_title || p.title || p.name;
 
 const SORTS = [
@@ -260,13 +280,17 @@ function PackPanel({ p, off, actions }) {
       <${PanelActions} page="maps" actions=${actions} />
     </div>`;
   }
-  const guides = (p.guides || []).filter((g) => g.kind !== "wiki");
-  const wikis = (p.guides || []).filter((g) => g.kind === "wiki");
+  const { guides, wikis, videos } = guidesOf(p);
   const c = p.contents || {};
+  const pagesIcon = (g) => (g.kind === "wiki" ? Icon.wiki(14) : g.kind === "video" ? Icon.video(14) : Icon.book(14));
+  const pagesName = (g) => g.title || (g.kind === "wiki" ? "A wiki" : g.kind === "video" ? "A video guide" : "A guide");
+  // a video guide's pages are its videos, one each
+  const pagesSaid = (g) => (g.pages ? (g.kind === "video" ? plural(g.pages, "video", "videos") : plural(g.pages, "page", "pages")) : "");
   return html`<div class="shelf-panel" id="maps-edit" data-id=${p.id}>
     <${Pic} srcs=${pics(p, 512)} none=${noPic(p)} cls="lib-panel-cover" px=${64} />
     <h2 id="maps-panel-title">${p.title || p.name}</h2>
-    <p class="muted" id="maps-panel-facts">${packFacts(p)}</p>
+    <p class="muted" id="maps-panel-facts">${packMarks(p)}${packFacts(p)}</p>
+    ${c.videoFiles ? html`<p class="muted" id="maps-panel-video-files">${c.videoFiles >= (c.videos || 0) ? "Its videos' files are in it." : `${plural(c.videoFiles, "video's file is", "videos' files are")} in it; Atlas opens the others on the web.`}</p>` : null}
     ${ageLine(p) ? html`<p class="muted" id="maps-panel-age">${ageLine(p)}</p>` : null}
     ${p.own_things ? html`<p class="muted" id="maps-panel-mine">${p.own_things}.</p>` : null}
     ${p.personal_use ? html`<p class="muted" id="maps-panel-own-use">For your own use.</p>` : null}
@@ -278,12 +302,12 @@ function PackPanel({ p, off, actions }) {
       : html`<p class="muted">${p.left ? "None: it's left in No game yet." : "None yet."}${p.left ? html` <button type="button" class="linkish" id="maps-back-to-review" disabled=${off} onClick=${() => leave(p, false)}>Put it on To review</button>` : null}</p>`}
     ${p.maps?.length ? html`<h3>Maps</h3><ul class="ls-list maps-maps" id="maps-maps">${p.maps.map((m, i) => html`<li key=${m.id || i} data-map=${m.id || i}>
       <${Pic} srcs=${[atlasPic(p, m.n)]} none=${{ icon: "map", colour: "var(--graphite)" }} cls="maps-map-pic" px=${16} />
-      <span class="maps-map-text"><span class="maps-map-name">${m.name || `Map ${i + 1}`}</span>
+      <span class="maps-map-text"><span class="maps-map-name">${m.name || `Map ${i + 1}`}${m.scene ? html` ${mark("3d", "3D", "It has a 3D model, which Atlas shows")}` : null}</span>
         <span class="muted">${[m.width && m.height ? `${m.width} × ${m.height}` : null, m.locations ? many(m.locations, "location", "locations") : null].filter(Boolean).join(" · ")}</span></span></li>`)}</ul>`
       : c.maps ? html`<h3>Maps</h3><p class="muted" id="maps-maps-count">${plural(c.maps, "map", "maps")}${c.locations ? `, ${many(c.locations, "location", "locations")}` : ""}.</p>` : null}
-    ${guides.length || wikis.length ? html`<h3>Guides and wikis</h3><ul class="ls-list maps-guides" id="maps-guides">${[...guides, ...wikis].map((g, i) => html`<li key=${i} data-kind=${g.kind || "guide"}>
-      <span>${g.kind === "wiki" ? Icon.wiki(14) : Icon.book(14)} ${g.title || (g.kind === "wiki" ? "A wiki" : "A guide")}</span>
-      <span class="muted">${g.pages ? plural(g.pages, "page", "pages") : ""}</span></li>`)}</ul>`
+    ${guides.length || wikis.length || videos.length ? html`<h3>${videos.length ? "Guides, wikis and videos" : "Guides and wikis"}</h3><ul class="ls-list maps-guides" id="maps-guides">${[...guides, ...wikis, ...videos].map((g, i) => html`<li key=${i} data-kind=${g.kind || "guide"}>
+      <span>${pagesIcon(g)} ${pagesName(g)}</span>
+      <span class="muted">${pagesSaid(g)}</span></li>`)}</ul>`
       : c.guides ? html`<h3>Guides</h3><p class="muted" id="maps-guides-count">${plural(c.guides, "guide page", "guide pages")}.</p>` : null}
     ${p.copies?.length ? html`<h3>Other copies</h3><ul class="ls-list maps-copies" id="maps-copies">${p.copies.map((x) => html`<li key=${x.path} data-path=${x.path}>
       <span><span class="pc-badge">Another copy</span> ${x.file} <span class="muted">${[x.updated ? `changed ${day(x.updated)}` : null, size(x.size)].filter(Boolean).join(" · ")}</span></span>
@@ -387,8 +411,8 @@ export function Maps() {
   return html`<${Shelf} page="maps" noun=${["pack", "packs"]} title="Maps and Guides" items=${data ? packs : null} error=${error} st=${st} set=${set}
     fields=${fields} groups=${GROUPS} sorts=${SORTS} ratio="4 / 3" columns=${COLUMNS} cols=${COLS}
     text=${(p) => [p.title, p.name, p.game_title, p.source_name, ...(p.games || []).map((g) => g.title), ...(p.maps || []).map((m) => m.name), ...(p.guides || []).map((g) => g.title)].join(" ")}
-    tile=${(p) => p.guidebook ? guidebookTile(p) : ({ pics: pics(p, 512), none: noPic(p), badge: { text: p.unreadable ? "Can't be read" : p.games?.length ? p.games[0].platform_name : STATUS[status(p)], colour: systemColour(p.games?.[0]?.platform || "maps") }, title: p.title || p.name, meta: p.unreadable ? p.error : [gameTitle(p) !== p.title ? gameTitle(p) : null, packFrom(p), packCounts(p)[0]].filter(Boolean).join(" · "), missing: p.unreadable })}
-    line=${(p) => p.guidebook ? { ...guidebookTile(p), meta: guidebookFacts(p) } : ({ pics: pics(p, 256), none: noPic(p), badge: { text: p.games?.length ? p.games.map((g) => g.title).slice(0, 2).join(", ") : STATUS[status(p)] }, title: p.title || p.name, meta: p.unreadable ? p.error : [packFacts(p), ageLine(p)].filter(Boolean).join(" · "), missing: p.unreadable })}
+    tile=${(p) => p.guidebook ? guidebookTile(p) : ({ pics: pics(p, 512), none: noPic(p), badge: { text: p.unreadable ? "Can't be read" : p.games?.length ? p.games[0].platform_name : STATUS[status(p)], colour: systemColour(p.games?.[0]?.platform || "maps") }, title: p.title || p.name, meta: p.unreadable ? p.error : html`${packMarks(p)}${[gameTitle(p) !== p.title ? gameTitle(p) : null, packFrom(p), packCounts(p)[0]].filter(Boolean).join(" · ")}`, missing: p.unreadable })}
+    line=${(p) => p.guidebook ? { ...guidebookTile(p), meta: guidebookFacts(p) } : ({ pics: pics(p, 256), none: noPic(p), badge: { text: p.games?.length ? p.games.map((g) => g.title).slice(0, 2).join(", ") : STATUS[status(p)] }, title: p.title || p.name, meta: p.unreadable ? p.error : html`${packMarks(p)}${[packFacts(p), ageLine(p)].filter(Boolean).join(" · ")}`, missing: p.unreadable })}
     actions=${actions} onOpen=${(p) => p.guidebook ? isDesktop() && ctx.platform.library.openPath(`${s.library.path}/${p.path}`) : !p.unreadable && openInAtlas(p)} top=${top} primary=${packs.length ? null : primary} more=${more} moreTitle="Import, look again, tile size" empty=${empty}
     panel=${(p) => p.guidebook ? html`<${GuidebookPanel} g=${p} off=${off} />` : html`<${PackPanel} p=${p} off=${off} actions=${actions([p]).filter((a) => ["open", "link", "take-off", "picture", "show", "remove"].includes(a.id))} />`} />`;
 }
@@ -398,7 +422,7 @@ export function GameMaps({ g }) {
   if (!g.maps?.length) return null;
   return html`<section class="ls-section" id="game-maps"><h2>Maps and guides</h2>
     <ul class="ls-list">${g.maps.map((p) => html`<li key=${p.id} data-id=${p.id}><span class="op-paths">
-      <span>${Icon.map(14)} ${p.title || p.name}</span>
+      <span>${Icon.map(14)} ${p.title || p.name}${packMarks(p).length ? html` ${packMarks(p)}` : null}</span>
       <span class="muted">${packFacts(p)}${ageLine(p) ? ` · ${ageLine(p)}` : ""}${p.own_things ? ` · ${p.own_things}` : ""}</span></span>
       <button type="button" class="ghost compact" data-action="open-atlas" disabled=${!isDesktop()} onClick=${() => openInAtlas(p)}>Open in Atlas</button></li>`)}</ul>
     <p class="muted"><a href=${routeHash("maps")}>Maps and Guides</a> has every pack.</p>

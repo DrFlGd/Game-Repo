@@ -260,7 +260,7 @@ dependencies = [
 [[package]]
 name = "atlas-pack"
 version = "0.1.0"
-source = "git+https://github.com/DrFlGd/Atlas?tag=v0.29.0#78b74dd2ccc84e6d5f008138fe87049ef8f3c4c7"
+source = "git+https://github.com/DrFlGd/Atlas?tag=v0.38.0#26bdb151d342c75906860cc51cc5eef3f2f2c93d"
 dependencies = [
  "flate2",
  "serde",

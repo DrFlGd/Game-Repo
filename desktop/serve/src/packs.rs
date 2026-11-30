@@ -52,10 +52,10 @@ fn file_name(p: &Linked) -> String {
 pub fn info(p: &Linked) -> Pack {
     let d = &p.description;
     let file = file_name(p);
-    let guides = |wiki: bool| d.guides.iter().filter(|g| (g.kind.as_deref() == Some("wiki")) == wiki).map(|g| g.pages.unwrap_or(0)).sum::<u64>();
     let maps = if d.maps.is_empty() { d.contents.get("maps").copied().unwrap_or(0) } else { d.maps.len() as u64 };
     let locations = d.contents.get("locations").copied().unwrap_or_else(|| d.maps.iter().filter_map(|m| m.locations).sum());
-    let guide_pages = if d.guides.is_empty() { d.contents.get("guides").copied().unwrap_or(0) } else { guides(false) };
+    // a video guide's pages (format 12) apart from guide and wiki pages
+    let (guide_pages, wiki_pages, video_pages) = d.pages();
     let stem = file.strip_suffix(&format!(".{}", gamerepo_core::atlaspack::EXTENSION)).unwrap_or(&file).to_string();
     Pack {
         pack_id: p.pack_id.clone(),
@@ -69,7 +69,10 @@ pub fn info(p: &Linked) -> Pack {
         maps,
         locations,
         guide_pages,
-        wiki_pages: guides(true),
+        wiki_pages,
+        video_pages,
+        has_3d: d.has_3d(),
+        has_video: d.has_video(),
         detail: d.detail.clone().unwrap_or_default(),
         updated: d.updated.clone().unwrap_or_default(),
         personal_use: d.personal_use,
@@ -376,5 +379,38 @@ mod tests {
         assert_eq!(said(&whole("delta-guidebooks", json!({ "kind": "unknown", "origin": "guidebooks" }), "Example Shelf")), (s(""), s(""), s("guidebooks")));
         // a word not known: the rule from before
         assert_eq!(said(&whole("delta-app", json!({ "kind": "app", "origin": "something-later" }), "Atlas")), (s(""), s(""), s("app")));
+    }
+
+    /// Atlas 0.31.0 and 0.38.0: a device is told a pack has a 3D map (format 11) or videos
+    /// (format 12), and a video guide's pages are its `video_pages`, never guide pages.
+    #[test]
+    fn a_device_is_told_of_3d_maps_and_videos() {
+        let with = |version: u64, maps: serde_json::Value, guides: serde_json::Value| {
+            let mut l = linked("delta-example-maps", json!({ "kind": "web-pages", "name": "Example Maps" }), "Atlas Importer");
+            let mut raw = l.description.raw.clone();
+            raw["version"] = json!(version);
+            raw["maps"] = maps;
+            raw["guides"] = guides;
+            l.description = Description::from_value(raw);
+            info(&l)
+        };
+        let maps = json!([{ "id": "map:one", "name": "The Marsh", "scene": true }, { "id": "map:two", "name": "The Caves" }]);
+        let wiki = json!([{ "title": "The Marsh Wiki", "type": "wiki", "pages": 40 }]);
+        let three = with(11, maps.clone(), wiki.clone());
+        assert_eq!((three.has_3d, three.has_video, three.maps, three.guide_pages, three.wiki_pages, three.video_pages), (true, false, 2, 0, 40, 0));
+        let video = with(12, json!([{ "id": "map:one", "name": "The Marsh" }]), json!([{ "title": "The Marsh in Videos", "type": "video", "pages": 12 }]));
+        assert_eq!((video.has_3d, video.has_video, video.guide_pages, video.wiki_pages, video.video_pages), (false, true, 0, 0, 12));
+        let j = serde_json::to_value(&video).unwrap();
+        assert_eq!((j["has_3d"].clone(), j["has_video"].clone(), j["video_pages"].clone(), j["guide_pages"].clone()), (json!(false), json!(true), json!(12), json!(0)), "{j}");
+        // a guide of another type is a guide; neither mark
+        let guide = with(7, json!([]), json!([{ "title": "Walkthrough", "type": "guide", "pages": 30 }]));
+        assert_eq!((guide.has_3d, guide.has_video, guide.guide_pages, guide.video_pages), (false, false, 30, 0));
+        // an older Server's pack (none of the three fields) reads as none
+        let mut old = serde_json::to_value(&guide).unwrap();
+        for k in ["has_3d", "has_video", "video_pages"] {
+            old.as_object_mut().unwrap().remove(k);
+        }
+        let back: Pack = serde_json::from_value(old).unwrap();
+        assert_eq!((back.has_3d, back.has_video, back.video_pages, back.guide_pages), (false, false, 0, 30));
     }
 }
