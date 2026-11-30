@@ -1,0 +1,3 @@
+
+(gamerepo-client:25271): dbind-WARNING **: 03:20:26.371: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+exit 124

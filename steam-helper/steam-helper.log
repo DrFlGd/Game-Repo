@@ -1,0 +1,8 @@
+$ /home/runner/work/Game-Repo/Game-Repo/dist/Game Repo Go_0.5.81_amd64.AppImage --steam-apply /tmp/gamerepo-test-steam-9c2vulij/data
+exit 0 after 3.2 s
+
+
+--- steam-restart.log
+1796008851 restarting Steam (Game Mode: false)
+1796008853 written: {"shortcuts":2,"others":0,"theirs":0}
+1796008853 Steam started again
