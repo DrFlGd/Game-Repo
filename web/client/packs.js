@@ -7,6 +7,9 @@
 // packs folder here (D224). A pack installed on its own from Maps and guides (D225) stays when
 // it's unticked here. A game's pack of guidebooks (D238) lists each guidebook with its size
 // and a tick of its own: the pack comes again with those ticked, and none ticked takes it out.
+// A pack with 3D maps or video guides has a "3D" or "Video" mark (Atlas's pack formats 11 and
+// 12): such packs can be very large, so Download its ticked packs says first when there isn't
+// room for them on the drive of Atlas's packs folder.
 // Windows and Linux only: not offered on Android yet.
 import { html, useEffect, useState } from "../lib/html.js";
 import { call, info } from "./backend.js";
@@ -15,7 +18,7 @@ import { Dialog } from "./dialog.js";
 import { bytes, message, plural } from "./format.js";
 import { sayAtlas } from "./atlas.js";
 
-/** What a pack holds, as people say it: "2 maps · 340 locations · 12 guide pages". */
+/** What a pack holds, as people say it: "2 maps · 340 locations · 12 guide pages · 5 videos". */
 export const holds = (p) => p.sort === "magazines" ? [
   plural(p.issues || 0, "issue"),
   p.guide_pages ? plural(p.guide_pages, "page") : null,
@@ -27,7 +30,17 @@ export const holds = (p) => p.sort === "magazines" ? [
   p.locations ? plural(p.locations, "location") : null,
   p.guide_pages ? plural(p.guide_pages, "guide page") : null,
   p.wiki_pages ? plural(p.wiki_pages, "wiki page") : null,
+  // a video guide's pages, each one video (pack format 12)
+  p.video_pages ? plural(p.video_pages, "video") : null,
 ].filter(Boolean).join(" · ");
+
+/** A pack's marks (the library's `has_3d` and `has_video`): "3D" for one with 3D maps (pack
+ *  format 11), "Video" for one with video guides (format 12). Such packs can be large; they're
+ *  sent whole, and nothing a pack names is fetched on its own. */
+export function PackMarks({ p }) {
+  if (!p?.has_3d && !p?.has_video) return null;
+  return html`<span class="go-pack-marks">${p.has_3d ? html`<span class="badge go-pack-mark" data-mark="3d" title="It has 3D maps">3D</span>` : null}${p.has_video ? html`<span class="badge go-pack-mark" data-mark="video" title="It has video guides">Video</span>` : null}</span>`;
+}
 
 /** Whether the game's page shows its packs at all. */
 export const showPacks = (g) => !!(g?.packs?.offered && info.kind !== "android" && g.packs.items?.length);
@@ -93,6 +106,9 @@ export function Packs({ k, packs, onDevice, onChange, atlasButton = true }) {
     else if (r.removed) setSaid(`${p.title} taken out of Atlas's packs folder: no guidebook is ticked.`);
   });
   const missing = packs.items.filter((p) => isTicked(p) && !p.here && !p.theirs);
+  // room for them on the drive of Atlas's packs folder (`free`: null when it can't be read)
+  const missingSize = missing.reduce((n, p) => n + (p.size || 0), 0);
+  const noRoom = !!(packs.on && onDevice && missing.length && packs.free != null && missingSize > packs.free);
   return html`<section class="go-packs" id="go-game-packs" data-on=${packs.on ? "yes" : "no"}>
     <h2>Maps and guides for Atlas</h2>
     <p class="muted" id="go-game-packs-note">${packs.on
@@ -101,7 +117,7 @@ export function Packs({ k, packs, onDevice, onChange, atlasButton = true }) {
     ${packs.show && atlasButton ? html`<div class="go-game-do"><${ShowInAtlas} k=${k} packs=${packs} /></div>` : null}
     <ul class="go-sizes go-pack-list">${packs.items.map((p) => html`<li key=${p.pack_id} data-pack=${p.pack_id} data-here=${p.here ? "yes" : "no"}>
       <label class="check-row"><input type="checkbox" checked=${isTicked(p)} disabled=${!!busy} aria-label=${`Bring ${p.title}`} onChange=${(e) => tick(p, e.currentTarget.checked)} />
-        <span><strong>${p.title}</strong>${p.source ? html` <span class="muted">from ${p.source}</span>` : p.made_in ? html` <span class="muted" data-said="made-in">made in ${p.made_in}</span>` : p.sort === "app" ? html` <span class="muted" data-said="came-with-app">came with an app</span>` : p.sort === "guidebooks" ? html` <span class="muted" data-said="guidebooks">a pack of guidebooks</span>` : null}
+        <span><strong>${p.title}</strong><${PackMarks} p=${p} />${p.source ? html` <span class="muted">from ${p.source}</span>` : p.made_in ? html` <span class="muted" data-said="made-in">made in ${p.made_in}</span>` : p.sort === "app" ? html` <span class="muted" data-said="came-with-app">came with an app</span>` : p.sort === "guidebooks" ? html` <span class="muted" data-said="guidebooks">a pack of guidebooks</span>` : null}
           ${holds(p) ? html`<br /><small class="muted">${holds(p)}</small>` : null}
           ${p.own_things ? html`<br /><small class="muted" data-said="mine">${p.own_things}</small>` : null}
           ${p.newer_here ? html`<br /><small class="muted" data-said="newer-here">Newer on this device: kept. Game Repo's copy is older, so it isn't put over it.</small>`
@@ -116,7 +132,8 @@ export function Packs({ k, packs, onDevice, onChange, atlasButton = true }) {
           <span>${g.title} <span class="muted">${[g.kind?.toUpperCase(), g.pages ? plural(g.pages, "page") : null].filter(Boolean).join(" · ")}</span>
             ${g.cannot_go ? html`<br /><small class="muted" data-said="cannot-go">${g.cannot_go}</small>` : null}</span></label>
         <span class="muted">${bytes(g.size)}</span></li>`)}</ul>` : null}</li>`)}</ul>
-    ${packs.on && onDevice && missing.length ? html`<div class="go-game-do"><button type="button" class="ghost" id="go-game-packs-get" disabled=${!!busy} onClick=${get}>${busy === "get" ? "Asking…" : `Download ${missing.length === 1 ? "its ticked pack" : `its ${missing.length} ticked packs`} (${bytes(missing.reduce((n, p) => n + (p.size || 0), 0))})`}</button></div>` : null}
+    ${packs.on && onDevice && missing.length ? html`<div class="go-game-do"><button type="button" class="ghost" id="go-game-packs-get" disabled=${!!busy || noRoom} onClick=${get}>${busy === "get" ? "Asking…" : `Download ${missing.length === 1 ? "its ticked pack" : `its ${missing.length} ticked packs`} (${bytes(missingSize)})`}</button></div>` : null}
+    ${noRoom ? html`<p class="warn-note" id="go-game-packs-no-room">There isn't room for ${missing.length === 1 ? "it" : "them"} in Atlas's packs folder: ${missing.length === 1 ? "it needs" : "they need"} ${bytes(missingSize)}, and its drive has ${bytes(packs.free)} free. Make room there, or untick some packs.</p>` : null}
     ${said ? html`<p id="go-game-packs-said">${said}</p>` : null}
   </section>`;
 }

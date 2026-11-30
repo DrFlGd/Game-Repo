@@ -261,6 +261,19 @@ pub struct Pack {
     pub locations: u64,
     pub guide_pages: u64,
     pub wiki_pages: u64,
+    /// Its video guides' pages, each one video (pack format 12): said as "N videos", not in
+    /// `guide_pages`
+    #[serde(default)]
+    pub video_pages: u64,
+    /// It holds 3D maps (pack format 11, Atlas 0.31.0): such a pack can be hundreds of
+    /// megabytes. Shown as a "3D" mark on Game Repo Go's pages
+    #[serde(default)]
+    pub has_3d: bool,
+    /// It holds video guides (pack format 12, Atlas 0.38.0), whose files can be many gigabytes
+    /// each. Shown as a "Video" mark; Game Repo Go never fetches a video, its poster or its
+    /// page because a pack names it: it's in the pack, sent whole
+    #[serde(default)]
+    pub has_video: bool,
     /// overview | standard | full
     #[serde(skip_serializing_if = "String::is_empty")]
     pub detail: String,

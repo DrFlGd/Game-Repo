@@ -552,7 +552,18 @@ pub fn rename_patiently(from: &Path, to: &Path) -> io::Result<()> {
 /// Never beside a newer copy: a pack whose `packId` has a copy in `new` Go didn't put there
 /// that's as new as Go's file or newer (by its description, `pack.updated` then
 /// `exportedAt`) stays where it is (Atlas shows that copy, and Go's would only be beside it).
+///
+/// Packs can be hundreds of megabytes with 3D maps, or many gigabytes with their videos: when
+/// `new` is on another drive, its free space is checked first, and without room for every one
+/// nothing is moved and the error says so (they're moved the next time, once there's room).
+/// No progress is told as they're copied.
 pub fn move_from(data: &Path, old: &Path, new: &Path, make: bool) -> Result<usize> {
+    move_from_with(data, old, new, make, &|old, new| if crate::same_drive(old, new) { None } else { crate::free_at(new) })
+}
+
+/// [`move_from`], with `room` saying the space free on `new`'s drive when the packs are
+/// copied there from another drive (None: they're renamed, or it can't be read).
+fn move_from_with(data: &Path, old: &Path, new: &Path, make: bool, room: &dyn Fn(&Path, &Path) -> Option<u64>) -> Result<usize> {
     // the same folder, or one a case-insensitive drive takes as the same (`Atlas/Packs` and
     // `atlas/packs`): nothing to move
     let same = |a: &Path, b: &Path| matches!((a.canonicalize(), b.canonicalize()), (Ok(x), Ok(y)) if x == y);
@@ -564,8 +575,8 @@ pub fn move_from(data: &Path, old: &Path, new: &Path, make: bool) -> Result<usiz
         // the copies in the new folder Go didn't put there, read once: (packId, updated, exportedAt)
         let ours: Vec<PathBuf> = rec.delivered.iter().map(Delivered::path).collect();
         let mut theirs: Option<Vec<(String, Option<String>, String)>> = None;
-        for i in 0..rec.delivered.len() {
-            let e = rec.delivered[i].clone();
+        let mut going = vec![];
+        for (i, e) in rec.delivered.iter().enumerate() {
             if e.folder != old || !e.there() {
                 continue;
             }
@@ -575,7 +586,29 @@ pub fn move_from(data: &Path, old: &Path, new: &Path, make: bool) -> Result<usiz
                     continue;
                 }
             }
-            std::fs::create_dir_all(new)?;
+            going.push(i);
+        }
+        // copied to another drive: room for them all there first, else none moves
+        if let Some(free) = room(old, new).filter(|_| !going.is_empty()) {
+            let need: u64 = going.iter().map(|&i| rec.delivered[i].size).sum();
+            if need > free {
+                let n = going.len();
+                bail!(
+                    "{} Game Repo Go put in {} {} moved into Atlas's packs folder, {}: {} {}, and its drive has {} free. Make room there, and Game Repo Go moves {} by itself.",
+                    if n == 1 { "The pack".to_string() } else { format!("The {n} packs") },
+                    old.display(),
+                    if n == 1 { "wasn't" } else { "weren't" },
+                    new.display(),
+                    if n == 1 { "it needs" } else { "they need" },
+                    crate::size_words(need),
+                    crate::size_words(free),
+                    if n == 1 { "it" } else { "them" },
+                );
+            }
+        }
+        for i in going {
+            let e = rec.delivered[i].clone();
+            std::fs::create_dir_all(new).map_err(|err| anyhow::anyhow!("Atlas's packs folder, {}, couldn't be made: {err}.", new.display()))?;
             let name = free_name(new, &e.file, |_| false);
             let dest = new.join(&name);
             if let Err(err) = rename_patiently(&e.path(), &dest) {
@@ -1524,6 +1557,44 @@ mod tests {
         deliver(&d, &newer, b"delta, newer");
         assert_eq!(std::fs::read(new.join("Delta - Example Maps (2).atlaspack")).unwrap(), b"delta, newer");
         assert_eq!(names(&new), ["Delta - Example Maps (2).atlaspack", "Delta - Example Maps.atlaspack"]);
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// Packs copied to another drive (a pack can be gigabytes with its videos): without room
+    /// there for them all, none moves and the error says why; with room, they move.
+    #[test]
+    fn packs_moved_to_another_drive_without_room_stay_where_they_were() {
+        let (home, d) = device("move-room");
+        let data = d.data.clone().unwrap();
+        let (old, new) = (home.join("old-packs"), home.join("other-drive").join("packs"));
+        let mut d = d;
+        d.places.insert(PLACE.into(), old.clone());
+        let delta = pack("Delta - Example Maps.atlaspack", "delta-example-maps", "gb/Delta (World)", b"delta, 20 bytes long");
+        let beta = pack("Beta - Example Maps.atlaspack", "beta-example-maps", "gb/Beta (Japan)", b"beta");
+        deliver(&d, &delta, b"delta, 20 bytes long");
+        deliver(&d, &beta, b"beta");
+        let before = load(&data);
+        // 24 bytes to copy, 23 free on the other drive: nothing moves
+        let err = move_from_with(&data, &old, &new, true, &|_, _| Some(23)).unwrap_err().to_string();
+        assert!(err.starts_with("The 2 packs Game Repo Go put in ") && err.contains(" weren't moved into Atlas's packs folder, ") && err.contains("they need 24 B, and its drive has 23 B free. Make room there, and Game Repo Go moves them by itself."), "{err}");
+        assert_eq!(names(&old), ["Beta - Example Maps.atlaspack", "Delta - Example Maps.atlaspack"]);
+        assert!(!new.exists(), "nothing is made in the new folder");
+        assert_eq!(load(&data), before, "the record is as it was");
+        // one pack alone (the other moved already, say): said of it
+        let alone = move_from_with(&data, &old, &new, true, &|_, _| Some(4)).map(|_| ());
+        assert!(alone.is_err(), "24 bytes don't fit in 4");
+        let one = home.join("one-pack");
+        std::fs::create_dir_all(&one).unwrap();
+        std::fs::rename(old.join("Beta - Example Maps.atlaspack"), one.join("Beta - Example Maps.atlaspack")).unwrap();
+        let err = move_from_with(&data, &old, &new, true, &|_, _| Some(4)).unwrap_err().to_string();
+        assert!(err.starts_with("The pack Game Repo Go put in ") && err.contains("wasn't moved") && err.contains("it needs 20 B, and its drive has 4 B free") && err.ends_with("moves it by itself."), "{err}");
+        std::fs::rename(one.join("Beta - Example Maps.atlaspack"), old.join("Beta - Example Maps.atlaspack")).unwrap();
+        // room for them all: both move
+        assert_eq!(move_from_with(&data, &old, &new, true, &|_, _| Some(24)).unwrap(), 2);
+        assert_eq!(names(&new), ["Beta - Example Maps.atlaspack", "Delta - Example Maps.atlaspack"]);
+        // the same drive (None): renamed, no room needed
+        assert_eq!(move_from_with(&data, &new, &old, true, &|_, _| None).unwrap(), 2);
+        assert_eq!(names(&old), ["Beta - Example Maps.atlaspack", "Delta - Example Maps.atlaspack"]);
         let _ = std::fs::remove_dir_all(&home);
     }
 

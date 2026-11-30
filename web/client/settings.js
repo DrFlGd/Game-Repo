@@ -296,6 +296,7 @@ export function SettingsPage() {
         : html`Atlas's usual packs folder${st.atlas.atlas_unusable ? html`: Atlas's settings name a packs folder it can't use (${st.atlas.atlas_unusable}), so Atlas uses this one too` : ""}. A folder chosen in Atlas is used once it's chosen there.`}
         ${" "}When the folder changes, the packs Game Repo Go put in the one before move with it.</p>
       ${st.atlas.missing && st.atlas.from === "atlas" ? html`<p class="warn-note" id="set-atlas-missing">This folder isn't there (is its drive connected?). Game Repo Go doesn't make a folder chosen in Atlas, as Atlas doesn't, so packs wait until it's there.</p>` : null}
+      ${st.atlas.not_moved ? html`<p class="warn-note" id="set-atlas-not-moved">${st.atlas.not_moved}</p>` : null}
       ${st.atlas.delivered ? html`<p class="muted" id="set-atlas-delivered">${plural(st.atlas.delivered, "pack")} put there by Game Repo Go.</p>` : null}
       ${!st.atlas.default ? html`<div><button type="button" class="ghost" id="set-atlas-usual" onClick=${() => set({ atlas_folder: "" }).then(refreshStatus)}>${st.atlas.in_atlas && st.atlas.in_atlas !== st.atlas.usual ? "Use the folder Atlas reads" : "Use the usual folder"}</button></div>` : null}
       <${AtlasInstall} />

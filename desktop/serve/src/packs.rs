@@ -77,6 +77,7 @@ pub fn info(p: &Linked) -> Pack {
         guidebooks: vec![],
         // a pack of magazines (format 10, D245) put in Maps and Guides by hand: its issues
         issues: d.raw["issues"].as_array().map_or(0, |a| a.len() as u64),
+        ..Default::default()
     }
 }
 

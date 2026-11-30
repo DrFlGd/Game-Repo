@@ -9,13 +9,16 @@
 // the Atlas pack contract's trial T2 says how). A game's pack of guidebooks is listed with its
 // game's packs, said as guidebooks (D238). Each magazine's pack (Atlas 0.29.0, D247) is listed
 // under Magazines, after the games, with its issues: a pack of no game, installed on its own.
+// A pack with 3D maps or video guides has a "3D" or "Video" mark (Atlas's pack formats 11 and
+// 12); a pack with no room for it on the drive of Atlas's packs folder says so, and Install
+// waits until there's room.
 import { html, useEffect, useRef, useState } from "../lib/html.js";
 import { useStore } from "../lib/store.js";
 import { Icon } from "../ui/icons.js";
 import { call, info, pictureUrl } from "./backend.js";
 import { go, say } from "./state.js";
 import { ago, bytes, message, plural } from "./format.js";
-import { holds } from "./packs.js";
+import { holds, PackMarks } from "./packs.js";
 import { sayAtlas } from "./atlas.js";
 
 /** Whether Maps and guides is offered on this device (beside the games in the menu). */
@@ -47,24 +50,28 @@ function standing(p) {
   return ["", ""];
 }
 
-function Pack({ p, first, busy, install, remove, show }) {
+function Pack({ p, first, busy, install, remove, show, free }) {
   const [said, line] = standing(p);
   const sub = [from(p), p.system, bytes(p.size)].filter(Boolean).join(" · ");
+  // not on this device, and no room for it on the drive of Atlas's packs folder (`free`: null
+  // when that can't be read): said here, and Install waits for room
+  const noRoom = !p.here && !p.alone && !p.coming && free != null && p.size > free;
   return html`<li class="go-pack" data-pack=${p.pack_id} data-here=${p.here ? "yes" : "no"} data-alone=${p.alone ? "yes" : "no"}>
     <${Cover} p=${p} />
     <span class="go-pack-what">
-      <strong>${p.title}</strong>
+      <span class="go-pack-title"><strong>${p.title}</strong><${PackMarks} p=${p} /></span>
       <span class="muted">${sub}</span>
       ${holds(p) ? html`<small class="muted">${holds(p)}</small>` : null}
       ${p.own_things ? html`<small class="muted" data-said="mine">${p.own_things}</small>` : null}
       ${p.personal_use ? html`<small class="muted" data-said="personal">For your own use only</small>` : null}
       ${line ? html`<small class=${said === "alone" || said === "here" || said === "with" ? "go-pack-on" : "muted"} data-said=${said}>${line}</small>` : null}
       ${p.newer_in_library && !p.coming ? html`<small class="muted" data-said="newer-in-library">The library has a newer copy${p.alone ? ": it comes the next time the library is read" : ""}.</small>` : null}
+      ${noRoom ? html`<small class="danger-text" data-said="no-room">There isn't room for it in Atlas's packs folder: it needs ${bytes(p.size)}, and its drive has ${bytes(free)} free. Make room there to install it.</small>` : null}
     </span>
     <span class="go-pack-do">
       ${!p.alone && !p.coming ? html`<button type="button" class=${p.here ? "ghost" : "primary"} data-action="install" data-first=${first ? "" : null}
-          data-say=${p.here ? "Kept in Atlas's packs folder on its own, whatever happens to the games" : "Into Atlas's packs folder on its own, through Downloads"}
-          disabled=${!!busy} onClick=${() => install(p)}>${busy === p.pack_id ? "Asking…" : p.here ? "Keep on its own" : `Install · ${bytes(p.size)}`}</button>` : null}
+          data-say=${p.here ? "Kept in Atlas's packs folder on its own, whatever happens to the games" : noRoom ? "There isn't room for it in Atlas's packs folder" : "Into Atlas's packs folder on its own, through Downloads"}
+          disabled=${!!busy || noRoom} onClick=${() => install(p)}>${busy === p.pack_id ? "Asking…" : p.here ? "Keep on its own" : `Install · ${bytes(p.size)}`}</button>` : null}
       ${p.alone ? html`<button type="button" class="ghost danger" data-action="remove" data-first=${first ? "" : null} disabled=${!!busy} onClick=${() => remove(p)}>${busy === p.pack_id ? "Removing…" : "Remove"}</button>` : null}
       ${p.here ? html`<button type="button" class="ghost" data-action="show" data-say="Atlas comes to the front with this pack" disabled=${!!busy} onClick=${() => show(p)}>Show in Atlas</button>` : null}
     </span>
@@ -160,7 +167,7 @@ export function MapsPage() {
     ${v.items.length && !shown.length ? html`<p class="empty" id="maps-no-match">${text.trim() ? `No maps and guides match “${text.trim()}”.` : "No packs of that sort."}</p>` : null}
     ${groups.map((g, i) => html`<section class="go-pack-group" key=${g.title} data-group=${g.title} data-magazines=${g.packs.every((p) => p.sort === "magazines") ? "yes" : null}>
       <h2>${g.title} <span class="muted">${plural(g.packs.length, "pack")}</span></h2>
-      <ul class="go-pack-rows">${g.packs.map((p, j) => html`<${Pack} key=${p.pack_id} p=${p} first=${i === 0 && j === 0} busy=${busy} install=${install} remove=${remove} show=${show} />`)}</ul>
+      <ul class="go-pack-rows">${g.packs.map((p, j) => html`<${Pack} key=${p.pack_id} p=${p} first=${i === 0 && j === 0} busy=${busy} install=${install} remove=${remove} show=${show} free=${v.free} />`)}</ul>
     </section>`)}
   </section>`;
 }
