@@ -100,6 +100,8 @@ Phases 1 and 2a are released (v0.1.0, v0.2.0); 2b (disc systems and conversion),
 
 ## Unreleased
 
+## 0.5.81 (2026-11-30)
+
 - **Packs with 3D maps and video guides are read.** Maps and Guides now reads packs from Atlas 0.31.0 and 0.38.0 (pack versions 11 and 12), which it showed as needing a newer version before. A pack with a 3D map gets a *3D* mark, and each map with a model is marked on the pack's page; a pack with a video guide gets a *Video* mark, its videos are counted as videos, and the *Has* filter can show only packs with 3D maps or videos. Game Repo Go shows the same marks. Game Repo never fetches a video a pack names (D256–D257).
 - **Game Repo Go checks the room before big packs come.** Packs go to Atlas's packs folder, so Go now counts them against that folder's drive, not the ROMs folder's, in *Download…* and *Start downloads…*, and *Install* and *Download its ticked packs* say when there isn't room instead of starting. A download that can't fit now stops before it starts with a sentence saying how much it needs and how much is free, instead of failing part-way. Packs moved to a packs folder on another drive are moved only when they all fit, and Settings says when they're waiting for room (D258).
 
