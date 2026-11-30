@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 61657627 Nov 30 03:17 gen/android/app/build/outputs/apk/x86_64/debug/app-x86_64-debug.apk
+-rw-r--r-- 1 runner runner 22820474 Nov 30 03:15 gen/android/app/build/outputs/apk/arm64/release/app-arm64-release-unsigned.apk

@@ -1,0 +1,821 @@
+--------- beginning of system
+11-30 03:18:02.540   519   592 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10193; state: ENABLED
+11-30 03:18:02.540   519   592 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10193; state: ENABLED
+--------- beginning of main
+11-30 03:18:02.543  1596  4052 D MediaGrants: Removed 0 media_grants for 0 user for io.github.drflgd.gamerepo.go. Reason: Mode changed: android:read_external_storage
+11-30 03:18:02.546  1020  1020 D CarrierSvcBindHelper: onPackageModified: io.github.drflgd.gamerepo.go
+11-30 03:18:02.546  1020  1020 D CarrierSvcBindHelper: No carrier app for: 0
+11-30 03:18:02.549   812   855 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+11-30 03:18:02.550  1003  1003 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+11-30 03:18:02.552   827  7355 I PermissionControllerServiceImpl: Updating user sensitive for uid 10193
+11-30 03:18:02.552  1003  1003 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+11-30 03:18:02.555  1020  1317 D ImsResolver: maybeAddedImsService, packageName: io.github.drflgd.gamerepo.go
+11-30 03:18:02.557   519   611 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 03:18:02.573   812   855 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+11-30 03:18:02.579   812   855 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+11-30 03:18:02.580   519   563 I incfs-dataloaderconnector: Reported status back to IncrementalService. DataLoaderId=1, status=0
+11-30 03:18:02.584  5606  6136 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+11-30 03:18:02.585   812   855 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+11-30 03:18:02.593   812   855 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+11-30 03:18:02.593  7470  7470 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 03:18:02.596  7470  7470 I AndroidRuntime: Using default boot image
+11-30 03:18:02.596  7470  7470 I AndroidRuntime: Leaving lock profiling enabled
+11-30 03:18:02.596   812   855 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+11-30 03:18:02.597  7470  7470 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 03:18:02.597  7470  7470 I app_process: Using CollectorTypeCC GC.
+11-30 03:18:02.600  5606  5737 I PinnedContentDownloader: Finished downloading pinned content.
+11-30 03:18:02.601   812   855 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+11-30 03:18:02.601   812   855 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+11-30 03:18:02.610   812   855 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+11-30 03:18:02.613   812   855 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+11-30 03:18:02.617   812   855 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+11-30 03:18:02.619   812   855 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+11-30 03:18:02.619  5606  6136 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+11-30 03:18:02.621  5606  6136 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+11-30 03:18:02.638  7470  7470 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 03:18:02.644  7470  7470 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 03:18:02.644  7470  7470 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 03:18:02.648  7470  7470 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 03:18:02.648  7470  7470 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 03:18:02.650  7296  7472 D ProfileInstaller: Installing profile for com.google.android.gsf
+11-30 03:18:02.661  1626  1626 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.drflgd.gamerepo.go], userId:[0], reason:[package is added.].
+11-30 03:18:02.662  1626  6639 I incfs   : Initial API level of the device: 34
+11-30 03:18:02.662  1626  6639 I incfs   : ro.incremental.enable: yes
+11-30 03:18:02.664   519   545 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+11-30 03:18:02.666  1626  6639 I incfs   : IncFs_Features: v2
+11-30 03:18:02.666  1626  6639 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:02.667  7470  7470 W libc    : Access denied finding property "ro.product.name_for_attestation"
+11-30 03:18:02.667  7470  7470 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+11-30 03:18:02.658  7470  7470 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of kernel
+11-30 03:18:02.861     0     0 W audit   : audit_lost=4 audit_rate_limit=5 audit_backlog_limit=64
+11-30 03:18:02.673  1092  1124 I incfs   : Initial API level of the device: 34
+11-30 03:18:02.673  1092  1124 I incfs   : ro.incremental.enable: yes
+11-30 03:18:02.673  1092  1124 I incfs   : IncFs_Features: v2
+11-30 03:18:02.673  1092  1124 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:02.677   519   528 I system_server: Background concurrent copying GC freed 283562(13MB) AllocSpace objects, 13(260KB) LOS objects, 45% free, 28MB/52MB, paused 53us,39us total 255.855ms
+11-30 03:18:02.679   519   529 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+11-30 03:18:02.680   519   529 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 03:18:02.680   519   529 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+11-30 03:18:02.680   519   529 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 03:18:02.682  7470  7470 W libc    : Access denied finding property "ro.product.model_for_attestation"
+11-30 03:18:02.875     0     0 E audit   : rate limit exceeded
+11-30 03:18:02.658  1626  1626 W aiai-echo-searc: type=1400 audit(0.0:73): avc:  denied  { read } for  name="filesystems" dev="proc" ino=4026532076 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:proc_filesystems:s0 tclass=file permissive=0 app=com.google.android.as
+11-30 03:18:02.683  7470  7470 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+11-30 03:18:02.683  7470  7470 W Monkey  : args: [-p, io.github.drflgd.gamerepo.go, -c, android.intent.category.LAUNCHER, 1]
+11-30 03:18:02.683  7470  7470 W Monkey  :  arg: "-p"
+11-30 03:18:02.683  7470  7470 W Monkey  :  arg: "io.github.drflgd.gamerepo.go"
+11-30 03:18:02.683  7470  7470 W Monkey  :  arg: "-c"
+11-30 03:18:02.683  7470  7470 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+11-30 03:18:02.683  7470  7470 W Monkey  :  arg: "1"
+11-30 03:18:02.683  7470  7470 W Monkey  : data="io.github.drflgd.gamerepo.go"
+11-30 03:18:02.683  7470  7470 W Monkey  : data="android.intent.category.LAUNCHER"
+11-30 03:18:02.666  7470  7470 W main    : type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+11-30 03:18:02.689   519   896 W ActivityManager: registerReceiverWithFeature: no app for null
+11-30 03:18:02.690  7470  7470 W System  : No Compatibility callbacks set! Querying change 263076149
+11-30 03:18:02.690  7470  7470 W System  : No Compatibility callbacks set! Querying change 263076149
+11-30 03:18:02.690  7470  7470 W System  : No Compatibility callbacks set! Querying change 263076149
+11-30 03:18:02.691   519   896 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10193; state: DISABLED
+11-30 03:18:02.691   519   896 W ActivityTaskManager: callingPackage for (uid=2000, pid=7470) has no WPC
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10193; state: DISABLED
+11-30 03:18:02.692   519   896 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10193; state: DISABLED
+11-30 03:18:02.693   519   896 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:02.694   519   896 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10193; state: ENABLED
+11-30 03:18:02.696   519   600 I RoleService: Granting default roles...
+11-30 03:18:02.702   519   896 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10193; state: DISABLED
+11-30 03:18:02.702   519   896 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10193; state: DISABLED
+11-30 03:18:02.714  1626  1864 I AiAiEcho: EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package added for userId: 0]
+11-30 03:18:02.721   519   896 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10193; state: ENABLED
+11-30 03:18:02.722   519   896 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10193; state: ENABLED
+11-30 03:18:02.730   827  7356 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+11-30 03:18:02.731   827  7356 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+11-30 03:18:02.731   827  7356 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+11-30 03:18:02.732   827  7356 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+11-30 03:18:02.732   812   843 V WindowManagerShell: Transition requested: android.os.BinderProxy@b81c5de TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.drflgd.gamerepo.go/.MainActivity } baseActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} topActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} numActivities=1 lastActiveTime=703245 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@83f13bf} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{f99ca8c io.github.drflgd.gamerepo.go.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-30 03:18:02.733   812   852 I incfs   : Initial API level of the device: 34
+11-30 03:18:02.733   812   852 W libc    : Access denied finding property "ro.incremental.enable"
+11-30 03:18:02.733   812   852 I incfs   : ro.incremental.enable: on
+11-30 03:18:02.733   812   852 I incfs   : IncFs_Features: v2
+11-30 03:18:02.733   812   852 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:02.741   812   853 D SplashScreenView: Build android.window.SplashScreenView{2d2ec8f V.E...... ......ID 0,0-0,0}
+11-30 03:18:02.741   812   853 D SplashScreenView: Icon: view: android.widget.ImageView{d7c7b1c V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@f2b2325 size: 528
+11-30 03:18:02.741   812   853 D SplashScreenView: Branding: view: android.view.View{db16cfa G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+11-30 03:18:02.744   519   896 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10193; state: ENABLED
+11-30 03:18:02.744   519   896 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.drflgd.gamerepo.go/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-30 03:18:02.745  7470  7470 I Monkey  : Events injected: 1
+11-30 03:18:02.745   519   539 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10193; state: DISABLED
+11-30 03:18:02.745   519   539 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10193; state: DISABLED
+11-30 03:18:02.745   519   539 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10193; state: DISABLED
+11-30 03:18:02.745   519   539 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10193; state: ENABLED
+11-30 03:18:02.746   519   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10193; state: ENABLED
+11-30 03:18:02.749   519   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:02.749  7470  7470 I Monkey  : ## Network stats: elapsed time=56ms (0ms mobile, 0ms wifi, 56ms not connected)
+11-30 03:18:02.753  7470  7470 I app_process: System.exit called, status: 0
+11-30 03:18:02.753  7470  7470 I AndroidRuntime: VM exiting with result code 0.
+11-30 03:18:02.756   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 03:18:02.779   336   336 D Zygote  : Forked child process 7486
+11-30 03:18:02.841   519   592 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10193; state: ENABLED
+11-30 03:18:02.848   519   547 W ActivityManager: Slow operation: 103ms so far, now at startProcess: returned from zygote!
+11-30 03:18:02.850   519   547 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating battery stats
+11-30 03:18:02.850   519   896 D CoreBackPreview: Window{e413c41 u0 Splash Screen io.github.drflgd.gamerepo.go}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a37a932, mPriority=0, mIsAnimationCallback=false}
+11-30 03:18:02.851   519   547 W ActivityManager: Slow operation: 106ms so far, now at startProcess: building log message
+11-30 03:18:02.853   519   547 I ActivityManager: Start proc 7486:io.github.drflgd.gamerepo.go/u0a193 for next-top-activity {io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity}
+11-30 03:18:02.853   519   547 W ActivityManager: Slow operation: 108ms so far, now at startProcess: starting to update pids map
+11-30 03:18:02.896   812   843 V WindowManagerShell: onTransitionReady android.os.BinderProxy@b81c5de: {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@fe46ed9} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x8bca152 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@2df809e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x8e3dc23 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+11-30 03:18:02.896   812   843 V WindowManagerShell: Playing animation for (#14)android.os.BinderProxy@b81c5de@0
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@ca69baa
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5da439b
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@36a3338
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@5230f11
+11-30 03:18:02.896   812   843 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@6aac876
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@10f7e77
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@32b4ae4
+11-30 03:18:02.896   812   843 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@fe46ed9} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x8bca152 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@2df809e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x8e3dc23 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+11-30 03:18:02.896   812   843 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@445ec32, appThread = android.app.IApplicationThread$Stub$Proxy@68fd83, debugName = LauncherToDream }}
+11-30 03:18:02.896   812   843 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@440b00, appThread = android.app.IApplicationThread$Stub$Proxy@a52df39, debugName = QuickstepLaunchHome }}
+11-30 03:18:02.896   812   843 V WindowManagerShell:  Delegate animation for #14 to null
+11-30 03:18:02.896   812   843 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@16f8f49
+11-30 03:18:02.896   812   843 V WindowManagerShell: start default transition animation, info = {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@fe46ed9} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x8bca152 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@2df809e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x8e3dc23 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+11-30 03:18:02.896   812   843 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@4e2e34c animAttr=0x13 type=OPEN isEntrance=false
+11-30 03:18:02.897   812   843 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@400e838 animAttr=0x12 type=OPEN isEntrance=true
+11-30 03:18:02.905  7486  7486 I lgd.gamerepo.go: Using CollectorTypeCC GC.
+11-30 03:18:02.905  7486  7486 W lgd.gamerepo.go: Unexpected CPU variant for x86: x86_64.
+11-30 03:18:02.905  7486  7486 W lgd.gamerepo.go: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 03:18:02.922   812   843 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@16f8f49
+11-30 03:18:02.927   519   536 V WindowManager: Sent Transition #14 createdAt=11-30 03:18:02.694 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.drflgd.gamerepo.go/.MainActivity } baseActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} topActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity} numActivities=1 lastActiveTime=703245 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5927765 Task{8a50b5b #10 type=standard A=10193:io.github.drflgd.gamerepo.go}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{cdbcc3a io.github.drflgd.gamerepo.go.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-30 03:18:02.927   519   536 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+11-30 03:18:02.927   519   536 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5927765 Task{8a50b5b #10 type=standard A=10193:io.github.drflgd.gamerepo.go}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xdec7683 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{934400b Task{10e5034 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x88e716d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+11-30 03:18:02.934   812   843 W Looper  : Slow delivery took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@ef84fe4 m=0
+11-30 03:18:02.935   812   843 W Looper  : Slow dispatch took 38ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@ef84fe4 m=0
+11-30 03:18:02.935   812   843 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#14)android.os.BinderProxy@b81c5de@0
+11-30 03:18:02.954   519   536 V WindowManager: Finish Transition #14: created at 11-30 03:18:02.694 collect-started=0.028ms request-sent=34.291ms started=56.004ms ready=156.929ms sent=159.183ms finished=259.702ms
+11-30 03:18:02.963   519   547 W ActivityManager: Slow operation: 218ms so far, now at startProcess: done updating pids map
+11-30 03:18:02.974   812   843 V WindowManagerShell: Track 0 became idle
+11-30 03:18:02.975   812   843 V WindowManagerShell: All active transition animations finished
+11-30 03:18:02.975   812   843 W Looper  : Drained
+11-30 03:18:02.975   812   843 W Looper  : Slow dispatch took 40ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@fb1c049 m=0
+11-30 03:18:02.975   812   843 W Looper  : Slow delivery took 40ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@8bb4d4e m=0
+11-30 03:18:03.006   812   843 W Looper  : Drained
+11-30 03:18:03.023   519   896 W system_server: Long monitor contention with owner ActivityManager:procStart (547) at void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long)(ProcessList.java:2076) waiters=0 in void com.android.server.am.ActivityManagerService.unregisterReceiver(android.content.IIntentReceiver) for 171ms
+11-30 03:18:03.094  1659  1659 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+11-30 03:18:03.103   812   856 D EGL_emulation: app_time_stats: avg=3090.94ms min=3090.94ms max=3090.94ms count=1
+11-30 03:18:03.140  5567  7357 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+11-30 03:18:03.170   812   812 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+11-30 03:18:03.187  5606  5737 I incfs   : Initial API level of the device: 34
+11-30 03:18:03.187  5606  5737 W libc    : Access denied finding property "ro.incremental.enable"
+11-30 03:18:03.187  5606  5737 I incfs   : ro.incremental.enable: on
+11-30 03:18:03.187  5606  5737 I incfs   : IncFs_Features: v2
+11-30 03:18:03.188  5606  5737 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:03.188  7486  7486 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+11-30 03:18:03.193  1092  2103 D EGL_emulation: app_time_stats: avg=216.73ms min=38.87ms max=630.16ms count=5
+11-30 03:18:03.219   812   812 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+11-30 03:18:03.223  7489  7489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 03:18:03.224  1626  1626 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.drflgd.gamerepo.go.
+11-30 03:18:03.229  1626  6507 I AiAiEcho: AppIndexer Package:[io.github.drflgd.gamerepo.go] UserProfile:[0] Enabled:[true].
+11-30 03:18:03.229  1626  6507 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.drflgd.gamerepo.go], userId:[0], reason:[package is updated.].
+11-30 03:18:03.234  7489  7489 I AndroidRuntime: Using default boot image
+11-30 03:18:03.234  7489  7489 I AndroidRuntime: Leaving lock profiling enabled
+11-30 03:18:03.242   812   856 D EGL_emulation: app_time_stats: avg=6800.41ms min=6800.41ms max=6800.41ms count=1
+11-30 03:18:03.243  7489  7489 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 03:18:03.244  7489  7489 I app_process: Using CollectorTypeCC GC.
+11-30 03:18:03.256  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.284  5567  7358 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+11-30 03:18:03.302  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.335  5606  7421 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+11-30 03:18:03.337  5606  7420 I BlockstoreStorage: Clearing Blockstore Data for package io.github.drflgd.gamerepo.go [CONTEXT service_id=258 ]
+11-30 03:18:03.340  5606  7420 I BlockstoreStorage: Keyless data not found or its IsLastInstallationData = false. [CONTEXT service_id=258 ]
+11-30 03:18:03.343  5606  7420 I Dck     : doesDeviceHaveSupportedWirelessCapabilities: wccSysProp:0, wccMendel:3, deviceWccOverride:false [CONTEXT service_id=289 ]
+11-30 03:18:03.343  5606  7420 I Dck     : isDckModuleEligible: isAtLeastR:true, hasWccSupport:false, downloadAllowed:false [CONTEXT service_id=289 ]
+11-30 03:18:03.343  5606  7420 W Dck     : Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+11-30 03:18:03.347  5567  7400 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.drflgd.gamerepo.go
+11-30 03:18:03.350  5567  7387 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+11-30 03:18:03.351  5567  7387 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+11-30 03:18:03.353  7486  7486 E lgd.gamerepo.go: Not starting debugger since process cannot load the jdwp agent.
+11-30 03:18:03.357  5567  7388 I FontLog : Package io.github.drflgd.gamerepo.go has no metadata [CONTEXT service_id=132 ]
+11-30 03:18:03.358  5567  7400 I incfs   : Initial API level of the device: 34
+11-30 03:18:03.358  5567  7400 W libc    : Access denied finding property "ro.incremental.enable"
+11-30 03:18:03.358  5567  7400 I incfs   : ro.incremental.enable: on
+11-30 03:18:03.358  5567  7400 I incfs   : IncFs_Features: v2
+11-30 03:18:03.359  5567  7400 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:03.362  7489  7489 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 03:18:03.365  5606  5606 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-30 03:18:03.370  5606  5606 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-30 03:18:03.374  5567  7358 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+11-30 03:18:03.375  7489  7489 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 03:18:03.375  7489  7489 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 03:18:03.381  7489  7489 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 03:18:03.381  7489  7489 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 03:18:03.384  7489  7489 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 03:18:03.386  7489  7489 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 03:18:03.387   519   532 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10193; state: DISABLED
+11-30 03:18:03.394  5606  5606 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-30 03:18:03.397  5567  5602 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.398  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10193; state: ENABLED
+11-30 03:18:03.398  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10193; state: ENABLED
+11-30 03:18:03.400   519  2141 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10193; state: ENABLED
+11-30 03:18:03.400  7486  7486 W ziparchive: Unable to open '/data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.dm': No such file or directory
+11-30 03:18:03.400  7486  7486 W ziparchive: Unable to open '/data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.dm': No such file or directory
+11-30 03:18:03.405  5606  7491 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+11-30 03:18:03.410  5606  7491 I Icing   : Indexing done com.google.android.gms-apps
+11-30 03:18:03.422  7486  7486 D nativeloader: Configuring clns-6 for other apk /data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/lib/arm64:/data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/io.github.drflgd.gamerepo.go
+11-30 03:18:03.422  5567  5602 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.433  7489  7489 W libc    : Access denied finding property "ro.product.name_for_attestation"
+11-30 03:18:03.433  7489  7489 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+11-30 03:18:03.433  7489  7489 W libc    : Access denied finding property "ro.product.model_for_attestation"
+11-30 03:18:03.434  7489  7489 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 03:18:03.440  5567  7495 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+11-30 03:18:03.443  7489  7489 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 03:18:03.443  7489  7489 I UiAutomation: Initialized for user 0 on display 0
+11-30 03:18:03.443  7489  7489 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 03:18:03.444   519  2327 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 03:18:03.444   519  2327 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 03:18:03.447   519  2327 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:03.447  7486  7486 V GraphicsEnvironment: Currently set values for:
+11-30 03:18:03.447  7486  7486 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 03:18:03.447  7486  7486 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 03:18:03.447  7489  7523 V UiAutomation: Init UiAutomation@265397a[id=2, displayId=0, flags=0]
+11-30 03:18:03.448  7486  7486 V GraphicsEnvironment: ANGLE GameManagerService for io.github.drflgd.gamerepo.go: false
+11-30 03:18:03.448  7486  7486 V GraphicsEnvironment: io.github.drflgd.gamerepo.go is not listed in per-application setting
+11-30 03:18:03.448  7486  7486 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 03:18:03.449   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 03:18:03.465  1626  2908 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:03.469  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:03.469  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:03.469  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:03.470  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:03.470  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:03.470  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:03.470  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:03.470  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:03.471  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:03.472  1865  2170 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+11-30 03:18:03.473   519  1172 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:03.474  7486  7486 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+11-30 03:18:03.475  1865  2170 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+11-30 03:18:03.476   519  1172 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+11-30 03:18:03.476  1626  2908 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:03.479  1659  3137 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+11-30 03:18:03.479  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:03.480  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:03.480  1659  1859 I A       : Unsubscribed to apa or classic variant change.
+11-30 03:18:03.481  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:03.481  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:03.482  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.483  1659  3137 I A       : [Memory] eligibility: StashEligibility{4}
+11-30 03:18:03.487  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:03.487   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:03.487   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:03.496  5606  7491 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+11-30 03:18:03.497  5606  7491 I Icing   : Indexing done com.google.android.gms-apps
+11-30 03:18:03.510   519  1671 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-30 03:18:03.510   519  1671 D PackageManager: Clear ephemeral installer activity
+11-30 03:18:03.511  7486  7486 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+11-30 03:18:03.511  7486  7486 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-30 03:18:03.522  7486  7525 D WM-ForceStopRunnable: The default process name was not specified.
+11-30 03:18:03.523   519  1671 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10193. pid: 7486
+11-30 03:18:03.523  7486  7525 D WM-ForceStopRunnable: Performing cleanup operations.
+11-30 03:18:03.529  5606  7491 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+11-30 03:18:03.537  5606  7491 I Icing   : Indexing done com.google.android.gms-apps
+11-30 03:18:03.541  7486  7486 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+11-30 03:18:03.562  7486  7528 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 03:18:03.567  7486  7528 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 03:18:03.569   519  1650 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-30 03:18:03.569  7486  7528 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 03:18:03.575  7486  7525 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10193; state: ENABLED
+11-30 03:18:03.588  7486  7525 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+11-30 03:18:03.602   519  1650 D CompatibilityChangeReporter: Compat change id reported: 172251878; UID 10120; state: ENABLED
+11-30 03:18:03.602   812   812 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+11-30 03:18:03.694  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10193; state: DISABLED
+11-30 03:18:03.695  7486  7486 W OpenGLRenderer: Unknown dataspace 0
+11-30 03:18:03.701   519  1066 D CoreBackPreview: Window{6fcef4d u0 io.github.drflgd.gamerepo.go/io.github.drflgd.gamerepo.go.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2ee550, mPriority=0, mIsAnimationCallback=false}
+11-30 03:18:03.703   399   620 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=7486
+11-30 03:18:03.703   399   620 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (113 us)
+11-30 03:18:03.703   399   407 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=0
+11-30 03:18:03.703   399   407 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (210 us)
+11-30 03:18:03.704   399   407 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10193 pid=0
+11-30 03:18:03.704   399   620 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10193 pid=7486
+11-30 03:18:03.704   399   620 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10193 => denied (460 us)
+11-30 03:18:03.704   399   407 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10193 => denied (450 us)
+11-30 03:18:03.715   399   620 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=7486
+11-30 03:18:03.715   399   620 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (11295 us)
+11-30 03:18:03.715   399   407 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=0
+11-30 03:18:03.715   399   407 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (11660 us)
+11-30 03:18:03.765  7486  7526 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 03:18:03.776   519   519 I NotificationService: Cannot find enqueued record for key: 0|com.google.android.apps.wellbeing|174344743|null|10120
+11-30 03:18:03.780   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 03:18:03.781  7486  7526 I Gralloc4: mapper 4.x is not supported
+11-30 03:18:03.972     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+11-30 03:18:03.796  6517  6576 I incfs   : Initial API level of the device: 34
+11-30 03:18:03.796  6517  6576 I incfs   : ro.incremental.enable: yes
+11-30 03:18:03.796  6517  6576 I incfs   : IncFs_Features: v2
+11-30 03:18:03.797  6517  6576 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:03.794  6517  6517 W com.google.android.apps.wellbeing: type=1400 audit(0.0:86): avc:  denied  { read } for  comm=424720546872656164202332 name="filesystems" dev="proc" ino=4026532076 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:proc_filesystems:s0 tclass=file permissive=0 app=com.google.android.apps.wellbeing
+11-30 03:18:03.863   519  1830 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10193 pid=0
+11-30 03:18:03.863   519  1830 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10193 => denied (193 us)
+11-30 03:18:03.863   519  1830 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10193 pid=0
+11-30 03:18:03.863   519  1830 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10193 => denied (14 us)
+11-30 03:18:03.863   519  1830 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10193 pid=0
+11-30 03:18:03.863   519  1830 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10193 => denied (11 us)
+11-30 03:18:03.875   812   852 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@78fcca1
+11-30 03:18:03.876   519  2141 D CoreBackPreview: Window{e413c41 u0 Splash Screen io.github.drflgd.gamerepo.go EXITING}: Setting back callback null
+11-30 03:18:03.877   519   536 W system_server: Failed to determine oat file name for dex location /data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.apk: Dalvik cache directory does not exist
+11-30 03:18:03.877   519   536 W ziparchive: Unable to open '/data/app/~~a6JMoBHFD4GGi9F7GesmBg==/io.github.drflgd.gamerepo.go-MZURZLDTduBZG9tX0yiFYQ==/base.dm': No such file or directory
+11-30 03:18:03.877   519  1830 W InputManager-JNI: Input channel object 'e413c41 Splash Screen io.github.drflgd.gamerepo.go (client)' was disposed without first being removed with the input manager!
+11-30 03:18:03.880   519   536 I ActivityTaskManager: Displayed io.github.drflgd.gamerepo.go/.MainActivity for user 0: +1s176ms
+11-30 03:18:03.885  1092  2364 D OneSearchSuggestProvider: Shut down the binder channel
+11-30 03:18:03.886  1092  1118 I ImeTracker: com.google.android.apps.nexuslauncher:617f5baa: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+11-30 03:18:03.886  1092  1103 I IPCThreadState: oneway function results for code 2 on binder at 0x78c29801e990 will be dropped but finished with status UNKNOWN_TRANSACTION
+11-30 03:18:03.887   519  1650 I ImeTracker: com.google.android.apps.nexuslauncher:617f5baa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 03:18:03.897  1003  1297 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 03:18:03.898  1003  1297 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 03:18:03.912  1865  2431 I PBSessionCacheImpl: Deleted sessionId[8204152751262245] from persistence.
+11-30 03:18:03.914  1865  2401 I A       : Using proto config with mendel
+11-30 03:18:03.914  1865  2401 I A       : Using proto config with mendel
+11-30 03:18:03.914  1865  2401 W SearchServiceCore: Abort, client detached.
+11-30 03:18:03.918  1865  2401 I MicroDetectionState: Should stop hotword detection immediately - true
+11-30 03:18:03.918  1865  2401 I A       : Using proto config with mendel
+11-30 03:18:03.919  1865  2401 I A       : Using proto config with mendel
+11-30 03:18:03.962   519  1830 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10193; state: ENABLED
+11-30 03:18:03.962   519  1830 I ImeTracker: io.github.drflgd.gamerepo.go:c3760243: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 03:18:03.964   519  1830 I ImeTracker: io.github.drflgd.gamerepo.go:c3760243: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 03:18:03.965  7486  7486 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+11-30 03:18:03.965  7486  7486 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+11-30 03:18:03.978  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+11-30 03:18:03.979  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+11-30 03:18:03.979  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.drflgd.gamerepo.go fieldId=0 fieldName=null extras=null}, false)
+11-30 03:18:03.979  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+11-30 03:18:03.981  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+11-30 03:18:04.021   519  1830 W ActivityTaskManager: Request to remove task ignored for non-existent task 9
+11-30 03:18:04.040  7486  7486 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+11-30 03:18:04.045  7486  7486 W ziparchive: Unable to open '/data/app/~~9lqpr23unQJ0L5vq6nfzZw==/com.google.android.trichromelibrary_567263637-Uq1Zl4nq34CO5QkCyMqgqw==/TrichromeLibrary.dm': No such file or directory
+11-30 03:18:04.045  7486  7486 W ziparchive: Unable to open '/data/app/~~9lqpr23unQJ0L5vq6nfzZw==/com.google.android.trichromelibrary_567263637-Uq1Zl4nq34CO5QkCyMqgqw==/TrichromeLibrary.dm': No such file or directory
+11-30 03:18:04.045  7486  7486 W lgd.gamerepo.go: Entry not found
+11-30 03:18:04.051  7486  7486 D nativeloader: Configuring clns-7 for other apk /data/app/~~9lqpr23unQJ0L5vq6nfzZw==/com.google.android.trichromelibrary_567263637-Uq1Zl4nq34CO5QkCyMqgqw==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~B0Png3V0aHMiKCXBQALxxQ==/com.google.android.webview-LfopLEdUOPjDDJQPdtuK6w==/lib/x86_64:/data/app/~~B0Png3V0aHMiKCXBQALxxQ==/com.google.android.webview-LfopLEdUOPjDDJQPdtuK6w==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~9lqpr23unQJ0L5vq6nfzZw==/com.google.android.trichromelibrary_567263637-Uq1Zl4nq34CO5QkCyMqgqw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+11-30 03:18:04.054  7486  7486 D nativeloader: Configuring clns-8 for other apk /data/app/~~B0Png3V0aHMiKCXBQALxxQ==/com.google.android.webview-LfopLEdUOPjDDJQPdtuK6w==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~B0Png3V0aHMiKCXBQALxxQ==/com.google.android.webview-LfopLEdUOPjDDJQPdtuK6w==/lib/x86_64:/data/app/~~B0Png3V0aHMiKCXBQALxxQ==/com.google.android.webview-LfopLEdUOPjDDJQPdtuK6w==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~9lqpr23unQJ0L5vq6nfzZw==/com.google.android.trichromelibrary_567263637-Uq1Zl4nq34CO5QkCyMqgqw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+11-30 03:18:04.068  7486  7486 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+11-30 03:18:04.071  7486  7545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.drflgd.gamerepo.go/app_webview/variations_seed_new"
+11-30 03:18:04.071  7486  7545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.drflgd.gamerepo.go/app_webview/variations_seed"
+11-30 03:18:04.071  7486  7545 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+11-30 03:18:04.072   519  1650 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10133; state: ENABLED
+11-30 03:18:04.072   519   592 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10133; state: ENABLED
+11-30 03:18:04.075  7486  7486 I cr_LibraryLoader: Successfully loaded native library
+11-30 03:18:04.075  7486  7486 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+11-30 03:18:04.102   519  1650 D ActivityManager: sync unfroze 2907 com.google.android.webview:webview_service for 6
+11-30 03:18:04.102   519  1650 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10193; state: ENABLED
+11-30 03:18:04.103   519  1671 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10193; state: ENABLED
+11-30 03:18:04.103   519  1830 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99001; state: DISABLED
+11-30 03:18:04.103   519   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10193; state: ENABLED
+11-30 03:18:04.109   960   960 D Zygote  : Forked child process 7549
+11-30 03:18:04.110   519   547 I ActivityManager: Start proc 7549:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.drflgd.gamerepo.go/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 03:18:04.111  7549  7549 I ocessService0:0: Using CollectorTypeCC GC.
+11-30 03:18:04.111  7549  7549 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+11-30 03:18:04.111  7549  7549 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 03:18:04.112  7549  7549 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+11-30 03:18:04.125  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10193; state: ENABLED
+11-30 03:18:04.129  1003  1297 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 03:18:04.130  1003  1297 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 03:18:04.134  7549  7549 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99001; state: ENABLED
+11-30 03:18:04.134  7549  7549 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99001; state: ENABLED
+11-30 03:18:04.141  7549  7549 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+11-30 03:18:04.141  7549  7549 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 03:18:04.141   519  1650 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99001. pid: 7549
+11-30 03:18:04.142  7549  7549 W SystemServiceRegistry: No service published for: virtualdevice
+11-30 03:18:04.142  7549  7549 I cr_ChildProcessService: Creating new ChildProcessService pid=7549
+11-30 03:18:04.156  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10193; state: ENABLED
+11-30 03:18:04.158  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10193; state: ENABLED
+11-30 03:18:04.160   519  1650 D ConnectivityService: requestNetwork for uid/pid:10193/7486 activeRequest: null callbackRequest: 163 [NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: io.github.drflgd.gamerepo.go UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 03:18:04.161   519   739 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: io.github.drflgd.gamerepo.go UnderlyingNetworks: Null] ]
+11-30 03:18:04.161   519   739 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: io.github.drflgd.gamerepo.go UnderlyingNetworks: Null] ]
+11-30 03:18:04.161   519   739 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: io.github.drflgd.gamerepo.go UnderlyingNetworks: Null] ]
+11-30 03:18:04.161   519   739 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: io.github.drflgd.gamerepo.go UnderlyingNetworks: Null] ]
+11-30 03:18:04.161   519   746 D ConnectivityService: NetReassign [164 : null → 100] [c 0] [a 1] [i 0]
+11-30 03:18:04.162   519   746 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+11-30 03:18:04.166  7486  7486 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+11-30 03:18:04.174  7486  7486 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10193; state: ENABLED
+11-30 03:18:04.183  2907  3118 I cr_VariationsUtils: Throttling seed download job
+11-30 03:18:04.183  2907  3118 I cr_VariationsUtils: Writing new seed to app's data directory
+11-30 03:18:04.225  7486  7570 W cr_media: BLUETOOTH_CONNECT permission is missing.
+11-30 03:18:04.240  7549  7573 I cr_LibraryLoader: Successfully loaded native library
+11-30 03:18:04.241  7549  7573 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+11-30 03:18:04.242  7549  7573 I incfs   : Initial API level of the device: 34
+11-30 03:18:04.242  7549  7573 W libc    : Access denied finding property "ro.incremental.enable"
+11-30 03:18:04.242  7549  7573 I incfs   : ro.incremental.enable: on
+11-30 03:18:04.242  7549  7573 I incfs   : IncFs_Features: v2
+11-30 03:18:04.242  7549  7573 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+11-30 03:18:04.242  7486  7570 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+11-30 03:18:04.247  7549  7573 W SystemServiceRegistry: No service published for: uimode
+11-30 03:18:04.238  7549  7549 W ChildProcessMai: type=1400 audit(0.0:87): avc:  denied  { read } for  name="u:object_r:incremental_prop:s0" dev="tmpfs" ino=204 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:incremental_prop:s0 tclass=file permissive=0
+11-30 03:18:04.255  5606  7406 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+11-30 03:18:04.238  7549  7549 W ChildProcessMai: type=1400 audit(0.0:88): avc:  denied  { read } for  name="filesystems" dev="proc" ino=4026532076 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:proc_filesystems:s0 tclass=file permissive=0
+11-30 03:18:04.259   519  1650 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10128; state: ENABLED
+11-30 03:18:04.259   519  1650 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10128; state: ENABLED
+11-30 03:18:04.260   519  1650 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10128; state: DISABLED
+11-30 03:18:04.265   519  1172 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10193; state: ENABLED
+11-30 03:18:04.268  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+11-30 03:18:04.271  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+11-30 03:18:04.271  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.drflgd.gamerepo.go fieldId=0 fieldName=null extras=null}, false)
+11-30 03:18:04.271  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+11-30 03:18:04.273  1477  1477 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+11-30 03:18:04.289  5567  5871 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 03:18:04.289  5567  5871 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.289  5567  5871 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 03:18:04.293  5567  5871 I FontLog : Pulling font file for id = 13, cache size = 13 [CONTEXT service_id=132 ]
+11-30 03:18:04.294  5567  5871 I FontLog : Pulling font file for id = 13, cache size = 13 [CONTEXT service_id=132 ]
+11-30 03:18:04.317  5567  5871 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 03:18:04.317  5567  5871 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.318  5567  5871 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 03:18:04.322  5567  5871 I FontLog : Pulling font file for id = 14, cache size = 14 [CONTEXT service_id=132 ]
+11-30 03:18:04.323  5567  5871 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 03:18:04.323  5567  5871 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.324  5567  5871 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 03:18:04.326  5567  5871 I FontLog : Pulling font file for id = 15, cache size = 15 [CONTEXT service_id=132 ]
+11-30 03:18:04.326  5567  5871 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 03:18:04.327  5567  5871 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.327  5567  5871 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.327  5567  5871 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 03:18:04.330  5567  5871 I FontLog : Pulling font file for id = 16, cache size = 16 [CONTEXT service_id=132 ]
+11-30 03:18:04.331  5567  5871 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 03:18:04.331  5567  5871 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.331  5567  5871 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 03:18:04.331  5567  5871 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 03:18:04.336  5567  5871 I FontLog : Pulling font file for id = 17, cache size = 17 [CONTEXT service_id=132 ]
+11-30 03:18:04.422   519  1650 D WifiNl80211Manager: Scan result ready event
+11-30 03:18:04.422   519  1650 D WifiNative: Scan result ready event
+11-30 03:18:04.515  1020  1020 D CarrierSvcBindHelper: onPackageModified: io.github.drflgd.gamerepo.go
+11-30 03:18:04.516  1003  1003 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+11-30 03:18:04.516  1003  1003 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+11-30 03:18:04.516   812   812 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+11-30 03:18:04.517  1020  1020 D CarrierSvcBindHelper: No carrier app for: 0
+11-30 03:18:04.517   827  5323 I PermissionControllerServiceImpl: Updating user sensitive for uid 10193
+11-30 03:18:04.519   519   611 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+11-30 03:18:04.520   519   600 I RoleService: Granting default roles...
+11-30 03:18:04.525   812   855 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+11-30 03:18:04.531   812   855 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+11-30 03:18:04.537  1020  1317 D ImsResolver: maybeAddedImsService, packageName: io.github.drflgd.gamerepo.go
+11-30 03:18:04.544   812   855 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+11-30 03:18:04.546   519  1066 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10193; state: DISABLED
+11-30 03:18:04.547   812   855 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+11-30 03:18:04.548   812   855 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+11-30 03:18:04.548   812   855 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+11-30 03:18:04.550   812   855 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+11-30 03:18:04.551   827  7356 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+11-30 03:18:04.551   812   855 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+11-30 03:18:04.553   827  7356 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+11-30 03:18:04.553   827  7356 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+11-30 03:18:04.553   827  7356 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+11-30 03:18:04.561   812   855 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+11-30 03:18:04.561  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:04.577   812   855 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+11-30 03:18:04.578  5567  7496 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+11-30 03:18:04.578  5567  7358 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+11-30 03:18:04.581   812   855 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+11-30 03:18:04.584  1626  1626 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.drflgd.gamerepo.go.
+11-30 03:18:04.585  1626  6508 I AiAiEcho: AppIndexer Package:[io.github.drflgd.gamerepo.go] UserProfile:[0] Enabled:[true].
+11-30 03:18:04.585  1626  6508 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.drflgd.gamerepo.go], userId:[0], reason:[package is updated.].
+11-30 03:18:04.587  5567  5636 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 03:18:04.611  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:04.616  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:04.616  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+11-30 03:18:04.610  7486  7486 W lgd.gamerepo.go: type=1400 audit(0.0:89): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=443 scontext=u:r:untrusted_app:s0:c193,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=io.github.drflgd.gamerepo.go
+11-30 03:18:04.691  5606  7492 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+11-30 03:18:04.707  5606  7492 I Icing   : Indexing done com.google.android.gms-apps
+11-30 03:18:04.722  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:04.722  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+11-30 03:18:04.742   519  1066 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10193; state: ENABLED
+11-30 03:18:04.742   519   532 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10193; state: DISABLED
+11-30 03:18:04.748  1596  1816 E MediaProvider: Permission to access file: /storage/emulated/0/ES-DE/settings/es_settings.xml is denied
+11-30 03:18:04.749  1596  7141 E MediaProvider: Permission to access file: /storage/emulated/0/ES-DE/settings/es_settings.xml is denied
+11-30 03:18:04.755  1596  7042 E MediaProvider: Permission to access file: /storage/emulated/0/ES-DE/settings/es_settings.xml is denied
+11-30 03:18:04.772  1596  1815 E MediaProvider: Permission to access file: /storage/emulated/0/ES-DE/settings/es_settings.xml is denied
+11-30 03:18:04.804  1596  1816 E MediaProvider: Permission to access file: /storage/emulated/0/ES-DE/settings/es_settings.xml is denied
+11-30 03:18:04.889   519  1066 I WifiService: acquireMulticastLock uid=10193
+11-30 03:18:04.890   975  1158 D IpClient.wlan0: set max DTIM multiplier to 1
+11-30 03:18:04.890   519   739 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 03:18:04.890   519   739 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 03:18:04.893  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:04.894  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:04.894  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+11-30 03:18:04.983  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:04.983  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+11-30 03:18:05.027   812   856 D EGL_emulation: app_time_stats: avg=1784.21ms min=1784.21ms max=1784.21ms count=1
+11-30 03:18:05.027  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:05.027  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:05.027  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inQuadEdge
+11-30 03:18:05.161   335  7634 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+11-30 03:18:05.161   335  7636 I resolv  : res_nmkquery: (QUERY, IN, A)
+11-30 03:18:05.162   335  7636 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2bfe866270
+11-30 03:18:05.162   335  7636 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+11-30 03:18:05.162   335  7635 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+11-30 03:18:05.162   335  7635 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e2c6e872510
+11-30 03:18:05.162   335  7635 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+11-30 03:18:05.192  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name pts01Attr
+11-30 03:18:05.193  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name pts23Attr
+11-30 03:18:05.193  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name argsAttr
+11-30 03:18:05.227  7489  7489 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+11-30 03:18:05.229  1626  2908 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:05.229   519  1066 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:05.229   519  1066 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:05.229  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:05.229   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 03:18:05.231  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:05.231  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:05.231   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:05.233  7489  7489 D AndroidRuntime: Shutting down VM
+11-30 03:18:05.241  1865  2170 I A       : NGA enabled in interactor.
+11-30 03:18:05.241  1865  2170 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+11-30 03:18:05.243  1659  2527 I A       : Initializing all components
+11-30 03:18:05.243  1659  2527 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+11-30 03:18:05.243  1659  2527 I A       : [Memory] eligibility: StashEligibility{6}
+11-30 03:18:05.243  1659  1859 I A       : onIsEnabledChanged, isEnabled: false
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.243  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 I A       : onOpaVisibilityChanged: false
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 I A       : Setting session to type: NO_SESSION
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:05.244  1659  1859 I A       : onDisabled. Registered: false
+11-30 03:18:05.245  1659  1860 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+11-30 03:18:05.245  1659  1860 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+11-30 03:18:05.245  1659  1860 I A       : onActiveStateChangeEvent: IDLE => IDLE
+11-30 03:18:05.246  1659  1860 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+11-30 03:18:05.251  1659  1860 I NgaEntryPointEventSendr: setupConnection
+11-30 03:18:05.252   519  2120 W ProcessStats: Tracking association SourceState{e81bd95 com.google.android.gms.persistent/10128 BTop #16031} whose proc state 2 is better than process ProcessState{65643d7 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 8 (1392 skipped)
+11-30 03:18:05.253  1865  1865 I A       : Creating pss binder().
+11-30 03:18:05.256  1659  1860 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+11-30 03:18:05.257  1659  1860 I NgaEntryPointEventSendr: onServiceConnected
+11-30 03:18:05.257  1865  2390 I A       : Calling beginBinderSession().
+11-30 03:18:05.259  1865  2390 I A       : beginBinderSession(): calling binder
+11-30 03:18:05.260  1659  1860 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+11-30 03:18:05.260  1659  1860 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+11-30 03:18:05.270  1659  1859 I A       : Initialize
+11-30 03:18:05.275  1659  1859 I A       : on opa visibility changed false
+11-30 03:18:05.278  1659  1860 I A       : Successfully initialized all components
+11-30 03:18:05.279  1659  1859 I A       : on opa visibility changed false
+11-30 03:18:05.399  1659  1659 V ClearcutMetricXmitter: Transmission is done.
+11-30 03:18:05.422   519  1066 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+11-30 03:18:05.427  1865  2401 I PBSessionCacheImpl: Deleted sessionId[8204152751262251] from persistence.
+11-30 03:18:05.428  1865  2401 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+11-30 03:18:05.432  1865  2401 W SearchServiceCore: Abort, client detached.
+11-30 03:18:05.438  1865  1884 I earchbox:search: JIT allocated 62KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ael.b()
+11-30 03:18:05.450  1659  1859 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+11-30 03:18:05.847   519  3389 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-30 03:18:05.851  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:05.851  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:05.851  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+11-30 03:18:05.987  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:05.987  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+11-30 03:18:06.052  7486  7526 D EGL_emulation: app_time_stats: avg=306.55ms min=6.15ms max=1199.46ms count=7
+11-30 03:18:06.089  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:06.090  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:06.090  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+11-30 03:18:06.111  7332  7334 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+11-30 03:18:06.111  7332  7334 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+11-30 03:18:06.303     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+11-30 03:18:06.305     0     0 I servicemanager: Unregistering artd
+11-30 03:18:06.306     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+11-30 03:18:06.309     0     0 I init    : Service 'artd' (pid 7332) exited with status 0 oneshot service took 4.676000 seconds in background
+11-30 03:18:06.310     0     0 I init    : Sending signal 9 to service 'artd' (pid 7332) process group...
+11-30 03:18:06.312     0     0 I libprocessgroup: Successfully killed process cgroup uid 1082 pid 7332 in 0ms
+11-30 03:18:06.113  7332  7334 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+11-30 03:18:06.148  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name a_vertex
+11-30 03:18:06.192  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:06.192  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+11-30 03:18:06.261  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:06.261  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+11-30 03:18:06.323  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:06.323  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+11-30 03:18:06.381  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:06.381  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name localCoord
+11-30 03:18:06.428  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name position
+11-30 03:18:06.428  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name color
+11-30 03:18:06.428  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name localCoord
+11-30 03:18:06.493  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 0 name inPosition
+11-30 03:18:06.493  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 1 name inColor
+11-30 03:18:06.493  7486  7530 I RustStdoutStderr: s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+11-30 03:18:06.541  7486  7506 I OpenGLRenderer: Davey! duration=1166ms; Flags=0, FrameTimelineVsyncId=15804, IntendedVsync=705404663139, Vsync=705404663139, InputEventId=0, HandleInputStart=705407911030, AnimationStart=705407911440, PerformTraversalsStart=705408126189, DrawStart=705408149233, FrameDeadline=705421329805, FrameInterval=705407907014, FrameStartTime=16666666, SyncQueued=705408269562, SyncStart=705408285265, IssueDrawCommandsStart=705408301579, SwapBuffers=706556325488, FrameCompleted=706571512247, DequeueBufferDuration=3165, QueueBufferDuration=306274, GpuCompleted=706571512247, SwapBuffersCompleted=706569615213, DisplayPresentTime=72057628414509170, CommandSubmissionCompleted=706556325488, 
+11-30 03:18:06.835  1865  1885 W earchbox:search: Cleared Reference was only reachable from finalizer (only reported once)
+11-30 03:18:07.408   335  7640 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+11-30 03:18:07.409   335  7641 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+11-30 03:18:07.409   335  7642 I resolv  : res_nmkquery: (QUERY, IN, A)
+11-30 03:18:07.412   335  7641 I resolv  : res_nsend: used send_dg 112 terrno: 0
+11-30 03:18:07.413   335  7641 I resolv  : doQuery: rcode=0, ancount=0, return value=112
+11-30 03:18:07.413   335  7642 I resolv  : res_nsend: used send_dg 44 terrno: 0
+11-30 03:18:07.413   335  7642 I resolv  : doQuery: rcode=0, ancount=1, return value=44
+11-30 03:18:07.414  7486  7639 D TrafficStats: tagSocket(183) with statsTag=0xffffffff, statsUid=-1
+11-30 03:18:07.901   519  1066 I WifiService: releaseMulticastLock uid=10193
+11-30 03:18:07.902   975  1158 D IpClient.wlan0: set max DTIM multiplier to 2
+11-30 03:18:07.903   519   739 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 03:18:07.903   519   739 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 03:18:07.938   812   812 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-30 03:18:07.949  7486  7526 D EGL_emulation: app_time_stats: avg=376.55ms min=23.58ms max=1305.62ms count=5
+11-30 03:18:08.147   335  7648 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10193 0}
+11-30 03:18:08.147   335  7650 I resolv  : res_nmkquery: (QUERY, IN, A)
+11-30 03:18:08.147   335  7649 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+11-30 03:18:08.150   335  7650 I resolv  : res_nsend: used send_dg 118 terrno: 0
+11-30 03:18:08.150   335  7650 I resolv  : doQuery: rcode=0, ancount=4, return value=118
+11-30 03:18:08.152  7647  7647 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 03:18:08.152   335  7649 I resolv  : res_nsend: used send_dg 136 terrno: 0
+11-30 03:18:08.153   335  7649 I resolv  : doQuery: rcode=0, ancount=0, return value=136
+11-30 03:18:08.154  7486  7639 D TrafficStats: tagSocket(236) with statsTag=0xffffffff, statsUid=-1
+11-30 03:18:08.155  7647  7647 I AndroidRuntime: Using default boot image
+11-30 03:18:08.155  7647  7647 I AndroidRuntime: Leaving lock profiling enabled
+11-30 03:18:08.156  7647  7647 I app_process: Core platform API reporting enabled, enforcing=false
+11-30 03:18:08.157  7647  7647 I app_process: Using CollectorTypeCC GC.
+11-30 03:18:08.196  7647  7647 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-30 03:18:08.202  7647  7647 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-30 03:18:08.202  7647  7647 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+11-30 03:18:08.205  7647  7647 W app_process: Unexpected CPU variant for x86: x86_64.
+11-30 03:18:08.205  7647  7647 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 03:18:08.206  7647  7647 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+11-30 03:18:08.207  7647  7647 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+11-30 03:18:08.216  7647  7647 W libc    : Access denied finding property "ro.product.name_for_attestation"
+11-30 03:18:08.216  7647  7647 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+11-30 03:18:08.216  7647  7647 W libc    : Access denied finding property "ro.product.model_for_attestation"
+11-30 03:18:08.217  7647  7647 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 03:18:08.214  7647  7647 W main    : type=1400 audit(0.0:90): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+11-30 03:18:08.221  7647  7647 D UiAutomationConnection: Created on user UserHandle{0}
+11-30 03:18:08.221  7647  7647 I UiAutomation: Initialized for user 0 on display 0
+11-30 03:18:08.221  7647  7647 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-30 03:18:08.222   519  1066 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-30 03:18:08.222   519  1066 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+11-30 03:18:08.224   519  1066 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:08.225   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-30 03:18:08.226  1626  1653 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:08.214  7647  7647 W main    : type=1400 audit(0.0:91): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+11-30 03:18:08.227  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:08.227  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:08.227  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:08.227  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:08.228  1865  2170 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+11-30 03:18:08.228  1865  2170 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+11-30 03:18:08.230  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:08.230  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:08.230  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:08.230  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:08.230  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:08.230  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:08.232   519  2120 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:08.232  7647  7663 V UiAutomation: Init UiAutomation@d6d84b4[id=3, displayId=0, flags=0]
+11-30 03:18:08.233  1626  1653 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:08.233  1659  3137 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+11-30 03:18:08.233  1659  1860 I A       : Unsubscribed to apa or classic variant change.
+11-30 03:18:08.233  1659  3137 I A       : [Memory] eligibility: StashEligibility{4}
+11-30 03:18:08.235   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:08.214  7647  7647 W main    : type=1400 audit(0.0:92): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+11-30 03:18:08.249  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:08.253  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:08.253  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:08.253  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:08.254  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:08.254  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:08.254  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:08.255  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:08.256  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:08.256  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:08.259   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:08.260   519  1066 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+11-30 03:18:09.037  7486  7664 D ProfileInstaller: Installing profile for io.github.drflgd.gamerepo.go
+11-30 03:18:09.247  7647  7647 W AccessibilityNodeInfoDumper: Fetch time: 13ms
+11-30 03:18:09.248  1626  1653 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-30 03:18:09.248   519  1172 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-30 03:18:09.248   519  1172 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-30 03:18:09.249   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-30 03:18:09.250  1865  2169 I A       : NGA enabled in interactor.
+11-30 03:18:09.250  1865  2169 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+11-30 03:18:09.254  1659  6233 I A       : Initializing all components
+11-30 03:18:09.254  1659  6233 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+11-30 03:18:09.259  1659  1860 I A       : onIsEnabledChanged, isEnabled: false
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 I A       : onOpaVisibilityChanged: false
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.259  1659  1860 I A       : Setting session to type: NO_SESSION
+11-30 03:18:09.259  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+11-30 03:18:09.260  1659  1860 I A       : onDisabled. Registered: false
+11-30 03:18:09.262  1659  6233 I A       : [Memory] eligibility: StashEligibility{6}
+11-30 03:18:09.265  1659  1859 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+11-30 03:18:09.265  1659  1859 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+11-30 03:18:09.265  1659  1859 I A       : onActiveStateChangeEvent: IDLE => IDLE
+11-30 03:18:09.265  1659  1859 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+11-30 03:18:09.266  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:09.266  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:09.266  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:09.266  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:09.266  1626  1833 I AiAiEcho: Predicting[0]: 
+11-30 03:18:09.267  1659  1859 I NgaEntryPointEventSendr: setupConnection
+11-30 03:18:09.268  1659  1859 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+11-30 03:18:09.270  1659  1859 I A       : Initialize
+11-30 03:18:09.270  1659  1859 I A       : on opa visibility changed false
+11-30 03:18:09.270  1659  1859 I A       : on opa visibility changed false
+11-30 03:18:09.270  1659  1859 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+11-30 03:18:09.277  1865  1865 I A       : Creating pss binder().
+11-30 03:18:09.292  1659  1859 I NgaEntryPointEventSendr: onServiceConnected
+11-30 03:18:09.296  1626  1833 I AiAiEcho: EchoTargets: 
+11-30 03:18:09.296  1626  1833 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 03:18:09.296  1626  1833 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 03:18:09.296  1865  2390 I A       : Calling beginBinderSession().
+11-30 03:18:09.296  1865  2390 I A       : beginBinderSession(): calling binder
+11-30 03:18:09.297  1659  1859 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+11-30 03:18:09.303   519  2141 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+11-30 03:18:09.304  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 03:18:09.304  1626  1833 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-30 03:18:09.309  7647  7647 D AndroidRuntime: Shutting down VM
+11-30 03:18:09.314  1659  1659 V ClearcutMetricXmitter: Transmission is done.
+11-30 03:18:09.315  1659  1859 I A       : Successfully initialized all components
+11-30 03:18:09.316   812   812 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-30 03:18:09.319  1865  2401 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+11-30 03:18:09.322  1865  2431 I PBSessionCacheImpl: Deleted sessionId[8204152751262254] from persistence.
+11-30 03:18:09.325  1865  2401 W SearchServiceCore: Abort, client detached.
+11-30 03:18:09.326  1659  1860 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+11-30 03:18:10.192  7674  7674 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 03:18:10.192  7674  7674 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 03:18:10.392     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+11-30 03:18:10.203   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 03:18:10.203  7674  7675 I Gralloc4: mapper 4.x is not supported
+11-30 03:18:10.376   335   380 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.10ms>
+11-30 03:18:10.376   335   380 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+11-30 03:18:10.376   335   380 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.05ms>
+11-30 03:18:10.376   335   380 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
